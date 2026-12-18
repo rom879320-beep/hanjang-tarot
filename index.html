@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/chat.css?v=2">
+<link rel="stylesheet" href="assets/chat.css?v=3">
 <!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
 </head>
 <body>
@@ -66,12 +66,11 @@
   <section class="scr lobby" id="s-lobby">
     <div class="who"><span>나는 <b id="me" style="color:var(--ink)"></b></span><span id="carry"></span></div>
     <div class="big">
-      <button type="button" class="one" id="goRandom"><b>랜덤 1:1</b><small>모르는 한 사람과 바로 이어져요</small></button>
-      <button type="button" class="mk" id="goMake"><b>방 만들기</b><small>주제를 정하고 사람을 기다려요</small></button>
+      <button type="button" class="one" id="goMake"><b>단체방 만들기</b><small>주제를 정하고 여러 사람과 함께 이야기해요</small></button>
     </div>
     <form class="mkform" id="mkform">
       <input id="mkTitle" maxlength="30" placeholder="방 이름 (예: 새벽 세 시 라디오)" required>
-      <select id="mkCap"><option value="2">2명</option><option value="4">4명</option><option value="8" selected>8명</option><option value="20">20명</option></select>
+      <select id="mkCap"><option value="4">4명</option><option value="8" selected>8명</option><option value="20">20명</option></select>
       <button type="submit" class="btn-lamp">만들고 들어가기</button>
     </form>
     <a class="tcta" href="tarot.html#draw">
@@ -123,7 +122,7 @@
 <script src="assets/readings2.js"></script>
 <script src="assets/topics.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/chat.js?v=2"></script>
+<script src="assets/chat.js?v=3"></script>
 <script>
 (async () => {
   const D = window.NightChat, U = window.TarotUI, C = window.TAROT_CONFIG || {}, $ = s => document.querySelector(s);
@@ -166,7 +165,7 @@
   $('#agree').onchange = gate; gate();
 
   const show = id => document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
-  let me, stopList, stopRoom, stopWait, room;
+  let me, stopList, stopRoom, room;
   const hidden = new Set(JSON.parse(localStorage.getItem('hanjang_hidden') || '[]'));
 
   function lobby() {
@@ -188,12 +187,6 @@
   $('#goMake').onclick = () => $('#mkform').classList.toggle('on');
   $('#mkform').onsubmit = async e => { e.preventDefault(); const t = D.clean($('#mkTitle').value).slice(0, 30); if (!t) return; const r = await be.createRoom(t, +$('#mkCap').value); enter(r); };
 
-  const RAND = '<b>랜덤 1:1</b><small>모르는 한 사람과 바로 이어져요</small>';
-  $('#goRandom').onclick = () => {
-    if (stopWait) { stopWait(); stopWait = null; $('#goRandom').innerHTML = RAND; return; }
-    $('#goRandom').innerHTML = '<b>이어 줄 사람 찾는 중…</b><small>한 번 더 누르면 그만 찾아요</small>';
-    stopWait = be.random(r => { stopWait = null; $('#goRandom').innerHTML = RAND; enter(r, true); });
-  };
 
   /* 메시지 그리기 */
   const seen = new Set();
@@ -219,14 +212,14 @@
     if (atEnd || (me && m.uid === me.uid)) el.scrollIntoView({ block: 'end' });
   }
 
-  function enter(r, one) {
+  function enter(r) {
     room = r; seen.clear();
     if (stopList) { stopList(); stopList = null; }
     $('#log').innerHTML = '';
-    $('#rtitle').textContent = one ? `${r.partner} 님과 1:1` : r.title;
-    $('#rcount').textContent = one ? '' : `${r.count || 1}명`;
+    $('#rtitle').textContent = r.title;
+    $('#rcount').textContent = `${r.count || 1}명`;
     show('s-room');
-    stopRoom = one ? be.joinOne(r, add) : be.join(r, add);
+    stopRoom = be.join(r, add);
     $('#text').focus();
   }
 

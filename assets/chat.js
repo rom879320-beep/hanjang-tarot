@@ -34,8 +34,7 @@ window.NightChat = (() => {
       exam: ['내일 9시 시험인데 아직 2단원 남았어요ㅠ', '커피 몇 잔째세요', '태양 카드 나왔어요. 믿습니다', '다들 화이팅이에요', '한 시간만 더 하고 잘래요'],
       work: ['오늘 야근하고 이제 집 왔어요', '내일 금요일이라 버텨요', '이직 카드 뽑았는데 여섯 완드 나옴ㅋㅋ', '다들 고생 많았어요'],
       card: ['별 정방향 뽑았어요!', '저는 탑 역방향… 무서웠는데 풀이 보니 괜찮대요', '컵 2 나오신 분 연애운 좋대요', '오늘 카드 공유해 주세요'],
-      talk: ['잠 안 오는 사람 손', '야식 뭐 드세요', '새벽에 듣기 좋은 노래 추천해 주세요', '창밖에 비 와요'],
-      one: ['안녕하세요 :)', '잠이 안 와서 들어왔어요', '오늘 카드 뭐 나왔어요?', '오 그 카드 좋은 거 아니에요?', '저는 컵 2 나왔는데 연애운이 좋대요', '이야기 나눠서 좋았어요. 푹 자요']
+      talk: ['잠 안 오는 사람 손', '야식 뭐 드세요', '새벽에 듣기 좋은 노래 추천해 주세요', '창밖에 비 와요']
     };
     const rooms = THEMES.map((t, i) => ({ id: t.id, title: t.title, desc: t.desc, theme: t.id, cap: 30, count: [12, 7, 5, 9, 16][i] }));
     let timer = null, me = null;
@@ -55,21 +54,6 @@ window.NightChat = (() => {
         return () => clearTimeout(timer);
       },
       async send(room, msg, onMsg) { onMsg(Object.assign({ uid: me.uid, nick: me.nick, at: Date.now() }, msg)); },
-      random(onMatch) {
-        const t = setTimeout(() => {
-          const partner = people();
-          const room = { id: 'one' + Date.now(), title: '1:1 대화', theme: 'one', cap: 2, count: 2, partner };
-          onMatch(room);
-        }, 2200);
-        return () => clearTimeout(t);
-      },
-      joinOne(room, onMsg) {
-        let i = 0;
-        onMsg({ sys: true, text: `${room.partner} 님과 이어졌어요. 미리보기라 상대는 예시 대화로 답해요.` });
-        const tick = () => { if (i >= SAY.one.length) return; onMsg({ uid: 'p', nick: room.partner, text: SAY.one[i++], at: Date.now() }); timer = setTimeout(tick, 4000 + Math.random() * 3000); };
-        timer = setTimeout(tick, 1500);
-        return () => clearTimeout(timer);
-      },
       async report() { return true; },
       leave() { clearTimeout(timer); }
     };
@@ -81,7 +65,7 @@ window.NightChat = (() => {
     const [{ initializeApp }, A, D] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-database.js')]);
     const app = initializeApp(cfg);
     const auth = A.getAuth(app), db = D.getDatabase(app);
-    const { ref, push, set, remove, onValue, onChildAdded, query, orderByChild, limitToLast, serverTimestamp, onDisconnect, runTransaction, get, update } = D;
+    const { ref, push, set, remove, onValue, onChildAdded, query, orderByChild, limitToLast, serverTimestamp, onDisconnect, update } = D;
     let me = null, offs = [];
     const off = () => { offs.forEach(f => f()); offs = []; };
     return {
@@ -116,25 +100,6 @@ window.NightChat = (() => {
         return off;
       },
       async send(room, msg) { await push(ref(db, `msgs/${room.id}`), Object.assign({ uid: me.uid, nick: me.nick, at: serverTimestamp() }, msg)); },
-      /* 랜덤 1:1: 기다리는 사람이 있으면 바로 잇고, 없으면 내가 줄을 서요 */
-      random(onMatch) {
-        let stop = false;
-        const mine = ref(db, `queue/${me.uid}`);
-        (async () => {
-          const snap = await get(query(ref(db, 'queue'), orderByChild('at'), limitToLast(20)));
-          const waiting = Object.entries(snap.val() || {}).filter(([u, v]) => u !== me.uid && !v.room);
-          for (const [u, v] of waiting) {
-            if (stop) return;
-            const roomId = 'one_' + [u, me.uid].sort().join('_');
-            const res = await runTransaction(ref(db, `queue/${u}`), cur => (cur && !cur.room ? Object.assign(cur, { room: roomId, by: me.nick }) : undefined));
-            if (res.committed) { onMatch({ id: roomId, title: '1:1 대화', theme: 'one', cap: 2, partner: v.nick }); return; }
-          }
-          await set(mine, { nick: me.nick, at: serverTimestamp() }); onDisconnect(mine).remove();
-          offs.push(onValue(mine, s => { const v = s.val(); if (v && v.room && !stop) { remove(mine); onMatch({ id: v.room, title: '1:1 대화', theme: 'one', cap: 2, partner: v.by || '익명' }); } }));
-        })();
-        return () => { stop = true; remove(mine); };
-      },
-      joinOne(room, onMsg) { const o = this.join(room, onMsg); return o; },
       async report(room, m, reason) { await push(ref(db, 'reports'), { room: room.id, msg: m.id || '', who: m.uid || '', text: (m.text || '').slice(0, 200), reason, by: me.uid, at: serverTimestamp() }); return true; },
       leave() { off(); }
     };

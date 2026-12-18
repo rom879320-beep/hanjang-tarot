@@ -25,7 +25,7 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel)}
 /* 대기실 */
 .lobby{padding:22px 0;gap:14px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px;flex-wrap:wrap}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{display:grid;grid-template-columns:1fr;gap:10px}
 .big button{flex-direction:column;align-items:flex-start;text-align:left;border-radius:18px;min-height:100px;padding:14px 16px;gap:2px}
 .big .one{background:linear-gradient(150deg,var(--lamp),var(--lamp2));color:#2a1a05}.big .mk{background:var(--panel);color:var(--ink)}
 .big small{font-weight:400;font-size:13px;opacity:.85}
@@ -75,7 +75,6 @@ dialog::backdrop{background:#0009}
 dialog .reasons{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 dialog .reasons label{display:flex;gap:8px;align-items:center}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:420px){.big{grid-template-columns:1fr}}
 
 .big .one{color:#1b0f17}.m.me .t{color:#1b0f17}
 .win svg{filter:drop-shadow(0 0 28px #ff5d7355)}
