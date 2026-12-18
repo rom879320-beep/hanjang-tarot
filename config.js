@@ -24,7 +24,15 @@ window.TAROT_CONFIG = {
 
   // 밤 채팅 연결: Firebase 콘솔 '웹 앱 추가'에서 나오는 firebaseConfig 값을 그대로 넣어요.
   // 비워 두면 첫 화면 채팅은 '곧 문을 열어요'로 보이고, 타로·운세는 그대로 쓸 수 있어요.
-  firebase: null,            // 예: { apiKey: '...', authDomain: '...', databaseURL: '...', projectId: '...', appId: '...' }
+  firebase: {
+    apiKey: "AIzaSyC89T53jW_0ayXY6UJ5j9p0ZkzCtHicFX4",
+    authDomain: "tarot-4ea38.firebaseapp.com",
+    databaseURL: "https://tarot-4ea38-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "tarot-4ea38",
+    storageBucket: "tarot-4ea38.firebasestorage.app",
+    messagingSenderId: "545599781816",
+    appId: "1:545599781816:web:ef2548b920aab3398fed4d"
+  },
 
   // true면 '미리보기: 결제 후 화면 보기' 링크가 보여요. 사이트 공개 전에 false로 바꾸기!
   demo: false
