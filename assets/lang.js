@@ -15,7 +15,7 @@
   }
   function mount() {
     const nav = document.querySelector('header .wrap'); if (!nav || nav.querySelector('.langs')) return;
-    const box = document.createElement('div'); box.className = 'langs'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language');
+    const box = document.createElement('div'); box.className = 'langs'; box.setAttribute('translate', 'no'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language');
     Object.keys(LANGS).forEach(l => {
       const a = document.createElement('a'); a.textContent = NAMES[l]; a.lang = l; a.hreflang = l;
       a.href = '/' + LANGS[l] + (file === 'index.html' ? '' : file);
