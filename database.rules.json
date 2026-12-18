@@ -9,7 +9,7 @@
           ".validate": "newData.isString() && newData.val().length <= 30"
         },
         "cap": {
-          ".validate": "newData.isNumber() && newData.val() >= 10 && newData.val() <= 50"
+          ".validate": "newData.isNumber() && newData.val() >= 10 && newData.val() <= 20"
         },
         "owner": {
           ".validate": "newData.val() === auth.uid"

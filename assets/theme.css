@@ -1,0 +1,106 @@
+/* 디자인 D · 타로 카드 액자: 와인 바탕, 블러시 선, 명조 제목 */
+:root{--bg:#2a0f1a;--band:#33121f;--panel:#3d1826;--ink:#f6e7e4;--soft:#dcbfbe;--card:#fbeeea;--cink:#2a0f1a;--acc:#f6c6c8;--lilac:#f6c6c8;--line:#6b3a48;
+  --lamp:#f6c6c8;--lamp2:#e8a9ae;--sky:#f6c6c8;--bg2:#33121f;--panel2:#4a1f2f;--blush:#f6c6c8;--thin:rgba(246,198,200,.45)}
+body{background:var(--bg) radial-gradient(120% 60% at 50% -10%,#3d1826 0%,transparent 60%) no-repeat}
+a{color:var(--blush)}a:hover{color:#fff}
+h1,h2,h3{letter-spacing:-.2px}
+button,.btn{font-weight:700}
+.btn-main,.btn-lamp{background:var(--blush);color:#2a0f1a}
+.btn-main:hover,.btn-lamp:hover{filter:none;background:#fbd9da}
+.btn-ghost,.btn-line{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1px var(--blush);font-weight:500}
+.btn-ghost:hover,.btn-line:hover{box-shadow:inset 0 0 0 1px #fff;color:#fff}
+:focus-visible{outline-color:#fff}
+/* 머리글 */
+header{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--thin)}
+.brand{letter-spacing:1px;font-size:20px}
+nav a{color:var(--soft)}nav a:hover,nav a[aria-current=page]{color:var(--ink);background:transparent;box-shadow:inset 0 -1px 0 var(--blush);border-radius:0}
+/* 입구 액자 */
+.gate{padding:24px 0 28px}
+.frame{width:100%;max-width:460px;border:1px solid var(--blush);border-radius:16px;padding:6px}
+.frame-in{border:1px solid var(--thin);border-radius:11px;padding:20px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.win{width:200px;height:120px;margin:0 0 2px}
+.win svg{filter:none}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--blush)}
+.gate h1{font-size:clamp(32px,8vw,40px);line-height:1.25}
+.gate .glead{color:var(--soft);font-size:14.5px;margin:2px 0 4px;max-width:24em}
+.clock{font-family:"Gowun Batang",serif;font-size:30px;letter-spacing:1px;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock small{font:400 12px "Noto Sans KR",sans-serif;letter-spacing:1px;color:var(--blush);margin-top:0}
+#entry{width:100%;max-width:460px;margin:16px auto 0;display:flex;flex-direction:column;gap:6px}
+.namebox{justify-content:flex-start;flex-wrap:nowrap;margin:0;min-height:52px;border-bottom:1px solid var(--thin);gap:10px}
+.namebox .nlab{font-size:12px;color:var(--blush);width:44px;flex:none;text-align:left}
+.namebox output{flex:1;background:transparent;padding:0;font-family:"Gowun Batang",serif;font-size:17px;text-align:left}
+.namebox .btn-line{min-height:36px;padding:4px 14px;font-size:13px}
+.agree{margin:8px 0 6px;max-width:none;color:var(--soft)}
+.agree input{accent-color:var(--blush)}
+#enter{width:100%;min-height:52px;font-family:"Gowun Batang",serif;font-size:18px}
+.badge{background:transparent;box-shadow:inset 0 0 0 1px var(--blush);color:var(--blush)}
+.rules{background:transparent;border:1px solid var(--thin);color:var(--soft)}
+.soon{color:var(--soft)}
+/* 타로로 가는 버튼 */
+.tcta{background:transparent;box-shadow:inset 0 0 0 1px var(--thin);border-radius:16px;color:var(--ink)}
+.tcta:hover{transform:none;box-shadow:inset 0 0 0 1px var(--blush)}
+.tcta .fan i{background:#3d1826;box-shadow:0 0 0 1px var(--blush)}
+.tcta .fan i:nth-child(3){background:var(--blush);color:#2a0f1a}
+.tcta .tx{color:var(--soft)}.tcta .tx small{color:var(--blush);letter-spacing:2px}.tcta .tx b{font-family:"Gowun Batang",serif;color:var(--ink)}
+.tcta .go{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1px var(--blush)}
+/* 대기실 · 대화방 */
+.big .one,.big .mk{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--blush)}
+.big .one b{font-family:"Gowun Batang",serif;font-size:19px}
+.rooms button{background:transparent;box-shadow:inset 0 0 0 1px var(--thin);border-radius:14px}
+.rooms button:hover{background:#3d182680;box-shadow:inset 0 0 0 1px var(--blush)}
+.rooms em{color:var(--blush)}
+.mkform{background:transparent;border:1px solid var(--thin)}
+.mkform input,.mkform select,.send input,.frow input,.frow select,.ask{background:#3d1826;border:1px solid var(--line);color:var(--ink)}
+.rhead{border-bottom:1px solid var(--thin)}
+.rhead b{font-family:"Gowun Batang",serif;font-weight:700}
+.m .t{background:var(--panel)}
+.m.me .t{background:var(--blush);color:#2a0f1a}
+.sys{background:transparent;box-shadow:inset 0 0 0 1px var(--thin)}
+.cardmsg,.m.me .cardmsg{background:var(--bg2);border:1px solid var(--thin)}
+.send .share{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1px var(--blush)}
+/* 메뉴 · 광고 */
+.menu a{background:transparent;border:1px solid var(--thin);border-radius:14px}
+.menu a:hover{border-color:var(--blush)}
+.menu .night a{background:#3d1826;border-color:var(--blush)}
+.ad{border:1px dashed var(--thin)}
+/* 타로 화면 */
+.chip{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--thin);font-weight:500}
+.chip[aria-pressed=true]{background:var(--blush);color:#2a0f1a;box-shadow:none}
+.sub[aria-pressed=true]{background:#f6c6c81f;box-shadow:inset 0 0 0 1px var(--blush)}
+.mode{background:transparent;box-shadow:inset 0 0 0 1px var(--thin)}
+.mode button[aria-pressed=true]{background:var(--blush);color:#2a0f1a}
+.table{background:var(--band);border:1px solid var(--thin)}
+.table::before{background:radial-gradient(closest-side,#f6c6c814,transparent)}
+.count b{color:var(--blush)}
+.deck .back{background:var(--cardback) center/cover,#3d1826}
+.deck .back:hover,.deck .back:focus-visible{box-shadow:0 10px 24px #000a,0 0 0 1.5px var(--blush)}
+.deck-nav button{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1px var(--blush)}
+.slot .rv{color:var(--blush)}
+.empty{border:1px dashed var(--thin);color:var(--thin)}
+.result .kw,dialog .kw{color:#a8475c}
+.upsell{background:#f6c6c81a;border:1px solid var(--thin)}
+.result .upsell{background:#2a0f1a0d;border-color:#2a0f1a22}
+.locked{background:var(--band);border:1px solid var(--thin)}
+.lockgrid li{background:#ffffff08}
+.lockgrid li.open{background:#f6c6c81a;box-shadow:inset 0 0 0 1px var(--blush)}
+.lockgrid .lk,.linkbtn{color:var(--blush)}
+.carry{background:#f6c6c81a}
+/* 심층 리딩 띠 */
+.prem{background:var(--band);color:var(--ink);border-top:1px solid var(--thin);border-bottom:1px solid var(--thin)}
+.prem h2{color:var(--ink)}.prem p{color:var(--soft)}
+.steps li{background:transparent;box-shadow:inset 0 0 0 1px var(--thin)}
+.steps li b{color:var(--blush)}
+.prem .btn-main{background:var(--blush);color:#2a0f1a}
+.prem .btn-ghost{color:var(--blush);box-shadow:inset 0 0 0 1px var(--blush)}
+.crypto{background:#ffffff0a}
+/* 운세 화면 */
+.tabs a{background:transparent;box-shadow:inset 0 0 0 1px var(--thin)}
+.tabs a[aria-current=page]{background:var(--blush);color:#2a0f1a;box-shadow:none}
+.signs button{background:transparent;box-shadow:inset 0 0 0 1px var(--thin)}
+.signs button[aria-pressed=true]{background:var(--blush);color:#2a0f1a}.signs button[aria-pressed=true] small{color:#6b3a48}
+.fcard{background:var(--band);border:1px solid var(--thin)}
+.fline{border-top:1px solid var(--thin)}.fline b{color:var(--blush)}.stars{color:var(--blush)}
+.lucky span{background:transparent;box-shadow:inset 0 0 0 1px var(--thin)}
+/* 대화상자 · 바닥글 */
+footer{border-top:1px solid var(--thin)}
+.toast{background:var(--blush);color:#2a0f1a}

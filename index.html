@@ -7,16 +7,17 @@
 <meta name="description" content="밤 10시부터 아침 7시까지, 이름 없이 모여 오늘 뽑은 타로 카드로 수다 떠는 익명 채팅. 무료 타로, 오늘의 운세, 별자리, 띠별 운세도 함께.">
 <meta property="og:title" content="한장 타로 · 밤 채팅">
 <meta property="og:description" content="밤 10시부터 아침 7시까지, 이름 없이 나누는 고민 수다">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5d73'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%2317121f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f6c6c8'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%232a0f1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/chat.css?v=3">
+<link rel="stylesheet" href="assets/theme.css?v=1">
 <!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ff5d73"/><circle cx="21" cy="12" r="10" fill="#17121f"/></svg>한장 타로</a>
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#f6c6c8"/><circle cx="21" cy="12" r="10" fill="#2a0f1a"/></svg>한장 타로</a>
   <nav><a href="index.html" aria-current="page">밤 채팅</a><a href="tarot.html#draw">무료 타로</a><a href="fortune.html#today">오늘의 운세</a><a href="fortune.html#star">별자리</a><a href="fortune.html#tti">띠별</a><a href="tarot.html#premium">심층 리딩</a></nav>
 </div></header>
 
@@ -24,24 +25,27 @@
   <!-- 입구 -->
   <section class="scr gate on" id="s-gate">
     <span class="badge" id="demoBadge" hidden>미리보기 · 예시 대화로 보여 줘요</span>
-    <div class="win" aria-hidden="true"><svg viewBox="0 0 120 140">
-      <circle cx="60" cy="66" r="50" fill="#2b2240"/>
-      <circle cx="60" cy="66" r="38" fill="#ff5d73"/><circle cx="76" cy="54" r="32" fill="#17121f"/>
-      <rect x="14" y="104" width="38" height="28" rx="10" fill="#b7a4ff"/><path d="M24 132l-4 8 12-8z" fill="#b7a4ff"/>
-      <rect x="62" y="96" width="44" height="30" rx="10" fill="#f6ece7"/><path d="M96 126l6 8-14-8z" fill="#f6ece7"/>
-      <circle cx="74" cy="111" r="3" fill="#2a1f3a"/><circle cx="84" cy="111" r="3" fill="#2a1f3a"/><circle cx="94" cy="111" r="3" fill="#2a1f3a"/>
-    </svg></div>
-    <h1>한밤의 고민 수다</h1>
-    <p class="glead lead" id="hours"></p>
-    <div class="clock" id="clock" aria-live="off"></div>
+    <div class="frame"><div class="frame-in">
+      <div class="win" aria-hidden="true"><svg viewBox="0 0 200 120">
+        <circle cx="100" cy="60" r="46" fill="none" stroke="#f6c6c8" stroke-width="1.2"/>
+        <circle cx="100" cy="60" r="34" fill="none" stroke="#f6c6c8" stroke-width=".8" stroke-dasharray="2 4"/>
+        <path d="M112 34a28 28 0 1 0 0 52a22 22 0 1 1 0-52z" fill="#f6c6c8"/>
+        <path d="M20 60h26M154 60h26M100 4v8M100 108v8" stroke="#f6c6c8" stroke-width="1"/>
+        <path d="M150 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f6c6c8"/>
+      </svg></div>
+      <span class="eyebrow">THE MIDNIGHT ROOM</span>
+      <h1>한밤의 고민 수다</h1>
+      <p class="glead lead" id="hours"></p>
+      <div class="clock" id="clock" aria-live="off"></div>
+    </div></div>
     <div id="entry">
-      <div class="namebox"><span style="color:var(--soft)">오늘 밤 내 이름</span><output id="nick"></output><button type="button" class="btn-line" id="reroll">다른 이름</button></div>
+      <div class="namebox"><span class="nlab">닉네임</span><output id="nick"></output><button type="button" class="btn-line" id="reroll">바꾸기</button></div>
       <label class="agree"><input type="checkbox" id="agree"><span>만 14세 이상이고, <a href="rules.html">이용 수칙</a>을 지킬게요.</span></label>
       <button type="button" class="btn-lamp" id="enter" disabled>들어가기</button>
     </div>
     <a class="tcta" href="tarot.html#draw">
       <span class="fan" aria-hidden="true"><i></i><i></i><i>✦</i></span>
-      <span class="tx"><small>무료 타로</small><b>들어가기 전에 오늘의 카드 한 장</b><span>뽑은 카드는 대화방에서 ✦ 버튼으로 보여 줄 수 있어요</span></span>
+      <span class="tx"><small>무료 타로</small><b>잠들기 전, 오늘의 카드 한 장</b><span>뽑은 카드는 대화방에서 ✦ 버튼으로 보여 줄 수 있어요</span></span>
       <span class="go" aria-hidden="true">→</span>
     </a>
     <p class="soon" id="soon" hidden>밤 채팅을 여는 준비를 하고 있어요. 그동안 무료 타로에서 오늘의 카드를 뽑아 두면, 문이 열렸을 때 들고 올 수 있어요.</p>
@@ -70,7 +74,7 @@
     </div>
     <form class="mkform" id="mkform">
       <input id="mkTitle" maxlength="30" placeholder="방 이름 (예: 새벽 세 시 라디오)" required>
-      <select id="mkCap" aria-label="최대 인원"><option value="10">10명</option><option value="20" selected>20명</option><option value="30">30명</option><option value="50">50명</option></select>
+      <select id="mkCap" aria-label="최대 인원"><option value="10">10명</option><option value="15">15명</option><option value="20" selected>20명</option></select>
       <button type="submit" class="btn-lamp">만들고 들어가기</button>
     </form>
     <a class="tcta" href="tarot.html#draw">
@@ -121,8 +125,8 @@
 <script src="assets/readings.js"></script>
 <script src="assets/readings2.js"></script>
 <script src="assets/topics.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/chat.js?v=5"></script>
+<script src="assets/app.js?v=2"></script>
+<script src="assets/chat.js?v=6"></script>
 <script>
 (async () => {
   const D = window.NightChat, U = window.TarotUI, C = window.TAROT_CONFIG || {}, $ = s => document.querySelector(s);
@@ -171,8 +175,8 @@
   function lobby() {
     show('s-lobby');
     stopList = be.listRooms(list => {
-      $('#rooms').innerHTML = list.map(r => `<li><button type="button" data-id="${esc(r.id)}"><span>${esc(r.title)}<small>${esc(r.desc)}</small></span><em>${r.count}명</em></button></li>`).join('');
-      $('#rooms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = list.find(x => x.id === b.dataset.id); if (r) enter(r); };
+      $('#rooms').innerHTML = list.map(r => `<li><button type="button" data-id="${esc(r.id)}"><span>${esc(r.title)}<small>${esc(r.desc)}</small></span><em>${r.count >= (r.cap || 20) ? '가득 찼어요' : `${r.count}/${r.cap || 20}명`}</em></button></li>`).join('');
+      $('#rooms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = list.find(x => x.id === b.dataset.id); if (!r) return; if (r.count >= (r.cap || 20)) { b.querySelector('em').textContent = '가득 찼어요. 다른 방을 골라 주세요'; return; } enter(r); };
     });
   }
 

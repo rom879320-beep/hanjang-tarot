@@ -1,7 +1,7 @@
 /* 공용 스크립트: 카드 그림, 카드 뽑기, 풀이 문장 */
 window.TarotUI = (() => {
   const T = window.TAROT;
-  const INK = '#2a1f3a', ACC = '#ff5d73', CARD = '#f7ece6';
+  const INK = '#2a0f1a', ACC = '#d9707f', CARD = '#fbeeea';
   const roman = n => { if (n === 0) return '0'; const r = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s = ''; for (const [v, l] of r) while (n >= v) { s += l; n -= v; } return s; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
@@ -36,13 +36,13 @@ window.TarotUI = (() => {
 <rect x="5" y="5" width="110" height="190" rx="8" fill="none" stroke="${INK}" stroke-width="2"/>
 <rect x="10" y="10" width="100" height="180" rx="5" fill="none" stroke="${INK}" stroke-width=".8"/>
 <text x="60" y="34" text-anchor="middle" font-family="Gowun Batang,serif" font-size="16" font-weight="700" fill="${INK}">${top}</text>
-<circle cx="60" cy="98" r="38" fill="${c.major ? '#b7a4ff55' : '#ff5d7326'}"/>
+<circle cx="60" cy="98" r="38" fill="${c.major ? '#e8b4ba66' : '#d9707f26'}"/>
 ${m()}${dots}
 <text x="60" y="176" text-anchor="middle" font-family="Gowun Batang,serif" font-size="${c.kr.length > 6 ? 11 : 14}" font-weight="700" fill="${INK}">${esc(c.kr)}</text>
 </svg>`;
   }
 
-  const backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><rect width="120" height="200" rx="10" fill="#2b2240"/><rect x="6" y="6" width="108" height="188" rx="7" fill="none" stroke="#ff5d73" stroke-width="1.5"/><rect x="11" y="11" width="98" height="178" rx="4" fill="none" stroke="#b7a4ff" stroke-width=".7"/><circle cx="60" cy="100" r="26" fill="#ff5d73"/><circle cx="70" cy="92" r="23" fill="#2b2240"/>${[[30,40],[88,48],[26,150],[92,160],[60,40],[60,162],[40,95],[96,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#f7ece6"/>`).join('')}</svg>`;
+  const backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><rect width="120" height="200" rx="10" fill="#3d1826"/><rect x="6" y="6" width="108" height="188" rx="7" fill="none" stroke="#f6c6c8" stroke-width="1.2"/><rect x="11" y="11" width="98" height="178" rx="4" fill="none" stroke="#f6c6c8" stroke-opacity=".45" stroke-width=".7"/><circle cx="60" cy="100" r="30" fill="none" stroke="#f6c6c8" stroke-width=".8"/><path d="M67 80a20 20 0 1 0 0 40a16 16 0 1 1 0-40z" fill="#f6c6c8"/>${[[30,40],[88,48],[26,150],[92,160],[60,40],[60,162],[40,95],[96,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#f6c6c8"/>`).join('')}</svg>`;
   document.documentElement.style.setProperty('--cardback', `url("data:image/svg+xml,${encodeURIComponent(backSvg)}")`);
 
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
