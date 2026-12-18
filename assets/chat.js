@@ -36,7 +36,7 @@ window.NightChat = (() => {
       card: ['별 정방향 뽑았어요!', '저는 탑 역방향… 무서웠는데 풀이 보니 괜찮대요', '컵 2 나오신 분 연애운 좋대요', '오늘 카드 공유해 주세요'],
       talk: ['잠 안 오는 사람 손', '야식 뭐 드세요', '새벽에 듣기 좋은 노래 추천해 주세요', '창밖에 비 와요']
     };
-    const rooms = THEMES.map((t, i) => ({ id: t.id, title: t.title, desc: t.desc, theme: t.id, cap: 30, count: [12, 7, 5, 9, 16][i] }));
+    const rooms = THEMES.map((t, i) => ({ id: t.id, title: t.title, desc: t.desc, theme: t.id, cap: 50, count: [12, 7, 5, 9, 16][i] }));
     let timer = null, me = null;
     const people = () => nick();
     return {

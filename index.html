@@ -70,7 +70,7 @@
     </div>
     <form class="mkform" id="mkform">
       <input id="mkTitle" maxlength="30" placeholder="방 이름 (예: 새벽 세 시 라디오)" required>
-      <select id="mkCap"><option value="4">4명</option><option value="8" selected>8명</option><option value="20">20명</option></select>
+      <select id="mkCap" aria-label="최대 인원"><option value="10">10명</option><option value="20" selected>20명</option><option value="30">30명</option><option value="50">50명</option></select>
       <button type="submit" class="btn-lamp">만들고 들어가기</button>
     </form>
     <a class="tcta" href="tarot.html#draw">
@@ -122,7 +122,7 @@
 <script src="assets/readings2.js"></script>
 <script src="assets/topics.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/chat.js?v=4"></script>
+<script src="assets/chat.js?v=5"></script>
 <script>
 (async () => {
   const D = window.NightChat, U = window.TarotUI, C = window.TAROT_CONFIG || {}, $ = s => document.querySelector(s);
