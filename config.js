@@ -19,6 +19,13 @@ window.TAROT_CONFIG = {
   // 결제 후 돌아올 심층 리딩 페이지 주소
   premiumPage: 'premium.html',
 
+  // 밤 채팅이 열리는 시간 (24시간 기준, [여는 시각, 닫는 시각])
+  chatHours: [22, 4],
+
+  // 밤 채팅 연결: Firebase 콘솔 '웹 앱 추가'에서 나오는 firebaseConfig 값을 그대로 넣어요.
+  // 비워 두면 첫 화면 채팅은 '곧 문을 열어요'로 보이고, 타로·운세는 그대로 쓸 수 있어요.
+  firebase: null,            // 예: { apiKey: '...', authDomain: '...', databaseURL: '...', projectId: '...', appId: '...' }
+
   // true면 '미리보기: 결제 후 화면 보기' 링크가 보여요. 사이트 공개 전에 false로 바꾸기!
   demo: false
 };

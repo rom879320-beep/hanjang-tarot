@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 운세 · 별자리 · 띠별 | 한장 타로</title>
+<meta name="description" content="생일로 보는 오늘의 운세, 열두 별자리 운세, 띠별 운세를 무료로 봐요. 총운, 연애, 금전, 일과 공부, 행운의 색까지.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5d73'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%2317121f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<!-- [광고 코드 1] 애드센스 스크립트 한 줄을 여기 붙여 넣어요 -->
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ff5d73"/><circle cx="21" cy="12" r="10" fill="#17121f"/></svg>한장 타로</a>
+  <nav><a href="index.html">밤 채팅</a><a href="tarot.html#draw">무료 타로</a><a href="#today">오늘의 운세</a><a href="#star">별자리</a><a href="#tti">띠별</a><a href="tarot.html#premium">심층 리딩</a></nav>
+</div></header>
+
+<main><section class="hero"><div class="wrap">
+  <h1 id="h1">오늘의 운세</h1>
+  <p class="lead" id="lead">하루에 한 번 바뀌어요. 오늘 안에는 몇 번을 다시 봐도 같은 이야기가 나와요.</p>
+  <div class="tabs" role="tablist">
+    <a href="#today" data-p="today">오늘의 운세</a><a href="#star" data-p="star">별자리 운세</a><a href="#tti" data-p="tti">띠별 운세</a>
+  </div>
+
+  <div class="fpanel" id="p-today">
+    <div class="frow">
+      <label>생년월일 (넣으면 나만의 운세가 나와요)<input type="date" id="birth" min="1930-01-01" max="2026-12-31"></label>
+      <button type="button" class="btn-main" id="goToday">오늘 운세 보기</button>
+    </div>
+    <div id="outToday"></div>
+  </div>
+
+  <div class="fpanel" id="p-star">
+    <div class="signs" id="signs" role="group" aria-label="별자리 고르기"></div>
+    <div id="outStar"></div>
+  </div>
+
+  <div class="fpanel" id="p-tti">
+    <div class="frow">
+      <label>태어난 해<select id="year"></select></label>
+    </div>
+    <div id="outTti"></div>
+  </div>
+</div></section>
+
+<!-- [광고 자리 1] 애드센스 광고 단위 코드를 아래 div 안에 붙여 넣어요 -->
+<div class="wrap"><div class="ad" id="ad1">광고 자리 1 · 가로형 배너</div></div>
+
+<section class="prem"><div class="wrap">
+  <div>
+    <h2>오늘 마음에 걸리는 게 있다면</h2>
+    <p>운세는 하루의 큰 흐름이에요. 지금 고민하는 그 일은 카드로 직접 물어보는 게 더 정확해요.</p>
+    <a class="btn btn-main" href="tarot.html#draw">카드 한 장 뽑으러 가기</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>한장 타로의 운세는 재미와 자기 성찰을 위한 콘텐츠예요. 중요한 결정은 전문가와 상의해 주세요.</p>
+  <p style="margin-top:14px">© <span id="yr"></span> 한장 타로</p>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="assets/fortune.js"></script>
+<script>
+{
+  const F = window.Fortune, $ = s => document.querySelector(s), C = window.TAROT_CONFIG || {};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const st = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const d = new Date(), dateKr = `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  const TITLES = { today: ['오늘의 운세', '하루에 한 번 바뀌어요. 오늘 안에는 몇 번을 다시 봐도 같은 이야기가 나와요.'], star: ['별자리 운세', '내 별자리를 누르면 오늘의 이야기가 나와요.'], tti: ['띠별 운세', '태어난 해를 고르면 띠와 오늘의 운세가 나와요.'] };
+
+  function card(title, sub, r) {
+    return `<div class="fcard"><div class="head"><h2 style="margin:0">${esc(title)}</h2><span class="date">${dateKr}</span></div>
+${sub ? `<p style="color:var(--soft)">${esc(sub)}</p>` : ''}
+<div class="fline"><b>총운<span class="stars">${st(r.s.total)}</span></b><span>${esc(r.total)}</span></div>
+<div class="fline"><b>연애<span class="stars">${st(r.s.love)}</span></b><span>${esc(r.love)}</span></div>
+<div class="fline"><b>금전<span class="stars">${st(r.s.money)}</span></b><span>${esc(r.money)}</span></div>
+<div class="fline"><b>일 · 공부<span class="stars">${st(r.s.work)}</span></b><span>${esc(r.work)}</span></div>
+<div class="fline"><b>한마디</b><span>${esc(r.advice)}</span></div>
+<div class="lucky"><span>행운의 색 · ${esc(r.color)}</span><span>행운의 물건 · ${esc(r.item)}</span><span>행운의 숫자 · ${r.num}</span></div></div>`;
+  }
+
+  /* 오늘의 운세 */
+  function showToday() {
+    const b = $('#birth').value;
+    try { if (b) localStorage.setItem('hanjang_birth', b); } catch (e) {}
+    if (!b) { $('#outToday').innerHTML = card('모두의 오늘', '생년월일을 넣지 않으면 모두에게 같은 운세가 나와요.', F.read('all')); return; }
+    const [y, m, dd] = b.split('-').map(Number);
+    const si = F.signOf(m, dd), ti = F.ttiOf(y);
+    $('#outToday').innerHTML = card('나의 오늘', `${F.SIGNS[si][1]} · ${F.TTI[ti][0]}띠`, F.read('b' + b)) +
+      `<p style="margin-top:14px"><a href="#star" data-sign="${si}">${esc(F.SIGNS[si][1])} 운세도 보기</a> · <a href="#tti" data-year="${y}">${esc(F.TTI[ti][0])}띠 운세도 보기</a></p>`;
+  }
+  try { $('#birth').value = localStorage.getItem('hanjang_birth') || ''; } catch (e) {}
+  $('#goToday').onclick = showToday;
+  $('#outToday').onclick = e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.sign) setSign(+a.dataset.sign); if (a.dataset.year) { $('#year').value = a.dataset.year; showTti(); } };
+
+  /* 별자리 */
+  let sign = -1;
+  $('#signs').innerHTML = F.SIGNS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(s[1])}<small>${s[2]}</small></button>`).join('');
+  function setSign(i) {
+    sign = i;
+    document.querySelectorAll('#signs button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    const s = F.SIGNS[i];
+    $('#outStar').innerHTML = card(s[1], s[3], F.read('s' + s[0]));
+  }
+  $('#signs').onclick = e => { const b = e.target.closest('button'); if (b) setSign(+b.dataset.i); };
+
+  /* 띠별 */
+  const nowY = d.getFullYear();
+  $('#year').innerHTML = Array.from({ length: nowY - 1939 }, (_, k) => nowY - k).map(y => `<option value="${y}">${y}년생 · ${F.TTI[F.ttiOf(y)][0]}띠</option>`).join('');
+  $('#year').value = 2000;
+  function showTti() {
+    const y = +$('#year').value || 2000, t = F.TTI[F.ttiOf(y)];
+    $('#outTti').innerHTML = card(`${t[0]}띠`, t[1] + ' 1월이나 2월 초에 태어났다면 앞 띠일 수 있어요.', F.read('t' + t[0]));
+  }
+  $('#year').onchange = showTti;
+
+  /* 탭 */
+  function tab() {
+    const k = (location.hash || '#today').slice(1);
+    const key = TITLES[k] ? k : 'today';
+    document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.p === key ? 'page' : 'false'));
+    document.querySelectorAll('.fpanel').forEach(p => p.classList.toggle('on', p.id === 'p-' + key));
+    $('#h1').textContent = TITLES[key][0]; $('#lead').textContent = TITLES[key][1];
+    if (key === 'star' && sign < 0) { const b = $('#birth').value; setSign(b ? F.signOf(+b.split('-')[1], +b.split('-')[2]) : F.signOf(d.getMonth() + 1, d.getDate())); }
+    if (key === 'tti' && !$('#outTti').innerHTML) { const b = $('#birth').value; if (b) $('#year').value = b.split('-')[0]; showTti(); }
+    if (key === 'today' && !$('#outToday').innerHTML) showToday();
+  }
+  addEventListener('hashchange', tab);
+  tab();
+  $('#yr').textContent = nowY;
+}
+</script>
+</body>
+</html>

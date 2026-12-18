@@ -2,88 +2,101 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한장 타로</title>
-<meta name="claude:search" content="무료로 타로 카드를 직접 골라 연애, 재회, 금전, 일 운세를 보는 한국어 타로 사이트예요. 밤하늘 같은 짙은 보라 바탕에 카드를 펼쳐 한 장이나 세 장을 뽑으면 카드가 뒤집히며 풀이가 나와요. 열 장으로 보는 유료 심층 리딩과 메이저 카드 사전, 광고 자리가 있어요. 타로 점, 운세, 오늘의 카드.">
-<meta name="description" content="마음에 걸린 질문 하나, 카드를 직접 골라 무료로 보는 타로. 연애 · 재회 · 금전 · 일 운세와 열 장 심층 리딩.">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>한장 타로 | 밤 10시에 열리는 익명 고민 수다방</title>
+<meta name="description" content="밤 10시부터 새벽 4시까지, 이름 없이 모여 오늘 뽑은 타로 카드로 수다 떠는 익명 채팅. 무료 타로, 오늘의 운세, 별자리, 띠별 운세도 함께.">
+<meta property="og:title" content="한장 타로 · 밤 채팅">
+<meta property="og:description" content="밤 10시부터 새벽 4시까지, 이름 없이 나누는 고민 수다">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5d73'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%2317121f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chat.css">
 <!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ff5d73"/><circle cx="21" cy="12" r="10" fill="#17121f"/></svg>한장 타로</a>
-  <nav><a href="#draw">무료 타로</a><a href="#premium">심층 리딩</a><a href="#dict">카드 사전</a></nav>
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ff5d73"/><circle cx="21" cy="12" r="10" fill="#17121f"/></svg>한장 타로</a>
+  <nav><a href="index.html" aria-current="page">밤 채팅</a><a href="tarot.html#draw">무료 타로</a><a href="fortune.html#today">오늘의 운세</a><a href="fortune.html#star">별자리</a><a href="fortune.html#tti">띠별</a><a href="tarot.html#premium">심층 리딩</a></nav>
 </div></header>
 
-<main id="top">
-<section class="hero" id="draw"><div class="wrap">
-  <div class="hero-top">
-    <div>
-      <h1>마음에 걸린 질문 하나,<br>카드 한 장이면 시작돼요</h1>
-      <p class="lead">질문을 떠올리고 마음이 가는 카드를 직접 골라 보세요. 무료로 바로 풀이해 드려요.</p>
+<main class="chatapp" id="top">
+  <!-- 입구 -->
+  <section class="scr gate on" id="s-gate">
+    <span class="badge" id="demoBadge" hidden>미리보기 · 예시 대화로 보여 줘요</span>
+    <div class="win" aria-hidden="true"><svg viewBox="0 0 120 140">
+      <circle cx="60" cy="66" r="50" fill="#2b2240"/>
+      <circle cx="60" cy="66" r="38" fill="#ff5d73"/><circle cx="76" cy="54" r="32" fill="#17121f"/>
+      <rect x="14" y="104" width="38" height="28" rx="10" fill="#b7a4ff"/><path d="M24 132l-4 8 12-8z" fill="#b7a4ff"/>
+      <rect x="62" y="96" width="44" height="30" rx="10" fill="#f6ece7"/><path d="M96 126l6 8-14-8z" fill="#f6ece7"/>
+      <circle cx="74" cy="111" r="3" fill="#2a1f3a"/><circle cx="84" cy="111" r="3" fill="#2a1f3a"/><circle cx="94" cy="111" r="3" fill="#2a1f3a"/>
+    </svg></div>
+    <h1>한밤의 고민 수다</h1>
+    <p class="glead lead" id="hours"></p>
+    <div class="clock" id="clock" aria-live="off"></div>
+    <div id="entry">
+      <div class="namebox"><span style="color:var(--soft)">오늘 밤 내 이름</span><output id="nick"></output><button type="button" class="btn-line" id="reroll">다른 이름</button></div>
+      <label class="agree"><input type="checkbox" id="agree"><span>만 14세 이상이고, <a href="rules.html">이용 수칙</a>을 지킬게요.</span></label>
+      <button type="button" class="btn-lamp" id="enter" disabled>들어가기</button>
     </div>
-    <div>
-      <label class="small" for="q">무엇이 궁금한가요? (적지 않아도 괜찮아요)</label>
-      <textarea id="q" class="ask" rows="2" maxlength="120" placeholder="예: 이번 달에 연락이 올까요?"></textarea>
+    <a class="tcta" href="tarot.html#draw">
+      <span class="fan" aria-hidden="true"><i></i><i></i><i>✦</i></span>
+      <span class="tx"><small>무료 타로</small><b>들어가기 전에 오늘의 카드 한 장</b><span>뽑은 카드는 대화방에서 ✦ 버튼으로 보여 줄 수 있어요</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <p class="soon" id="soon" hidden>밤 채팅을 여는 준비를 하고 있어요. 그동안 무료 타로에서 오늘의 카드를 뽑아 두면, 문이 열렸을 때 들고 올 수 있어요.</p>
+    <h2 class="subs-h">타로와 운세는 언제든 열려 있어요</h2>
+    <ul class="menu" aria-label="타로와 운세 메뉴">
+      <li><a href="tarot.html#draw"><b>무료 타로</b><span>연애 · 학업 · 재물 · 취업 · 인간관계, 한 장이나 세 장</span></a></li>
+      <li><a href="fortune.html#today"><b>오늘의 운세</b><span>생일만 넣으면 오늘 하루가 보여요</span></a></li>
+      <li><a href="fortune.html#star"><b>별자리 운세</b><span>열두 별자리의 오늘</span></a></li>
+      <li><a href="fortune.html#tti"><b>띠별 운세</b><span>태어난 해로 보는 오늘</span></a></li>
+      <li class="night"><a href="tarot.html#premium"><b>심층 리딩 10장</b><span>한 가지 고민을 열 장으로 깊게 ($2.99)</span></a></li>
+    </ul>
+    <div class="ad" id="ad1">광고 자리 1 · 가로형 배너</div>
+    <ul class="rules">
+      <li>이름도 얼굴도 없는 곳이에요. 실명, 연락처, 사는 곳은 나누지 않아요.</li>
+      <li>링크와 전화번호는 자동으로 가려져요.</li>
+      <li>불쾌한 말을 들으면 이름 옆 ⋯ 을 눌러 신고하거나 가릴 수 있어요.</li>
+      <li>방을 나가면 대화는 내 화면에서 사라져요.</li>
+    </ul>
+  </section>
+
+  <!-- 대기실 -->
+  <section class="scr lobby" id="s-lobby">
+    <div class="who"><span>나는 <b id="me" style="color:var(--ink)"></b></span><span id="carry"></span></div>
+    <div class="big">
+      <button type="button" class="one" id="goRandom"><b>랜덤 1:1</b><small>모르는 한 사람과 바로 이어져요</small></button>
+      <button type="button" class="mk" id="goMake"><b>방 만들기</b><small>주제를 정하고 사람을 기다려요</small></button>
     </div>
-  </div>
-  <div class="chips" id="topics" role="group" aria-label="주제 고르기"></div>
-  <div class="mode" role="group" aria-label="카드 수">
-    <button type="button" data-n="1" aria-pressed="true">한 장 보기</button>
-    <button type="button" data-n="3" aria-pressed="false">세 장 흐름 보기</button>
-  </div>
+    <form class="mkform" id="mkform">
+      <input id="mkTitle" maxlength="30" placeholder="방 이름 (예: 새벽 세 시 라디오)" required>
+      <select id="mkCap"><option value="2">2명</option><option value="4">4명</option><option value="8" selected>8명</option><option value="20">20명</option></select>
+      <button type="submit" class="btn-lamp">만들고 들어가기</button>
+    </form>
+    <a class="tcta" href="tarot.html#draw">
+      <span class="fan" aria-hidden="true"><i></i><i></i><i>✦</i></span>
+      <span class="tx"><small>무료 타로</small><b>이야깃거리로 카드 한 장 뽑아 오기</b><span>뽑고 나서 '밤 채팅 가기'를 누르면 이 화면으로 돌아와요</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <h2 style="font-size:21px;margin:8px 0 0;font-family:'Gowun Batang',serif">지금 불 켜진 방</h2>
+    <ul class="rooms" id="rooms"></ul>
+  </section>
 
-  <div class="table">
-    <div class="table-head">
-      <div class="count" id="count"></div>
-      <div class="deck-nav">
-        <button type="button" id="prev" aria-label="카드 왼쪽으로">‹</button>
-        <button type="button" id="next" aria-label="카드 오른쪽으로">›</button>
-        <button type="button" class="btn-ghost" id="auto">대신 골라 줘</button>
-      </div>
-    </div>
-    <div class="deck scroll" id="deck"></div>
-    <div class="spread" id="spread"></div>
-  </div>
-  <div id="result"></div>
-</div></section>
-
-<!-- [광고 자리 1] 애드센스 광고 단위 코드(<ins class="adsbygoogle"...>)를 아래 div 안에 붙여 넣어요 -->
-<div class="wrap"><div class="ad" id="ad1">광고 자리 1 · 가로형 배너</div></div>
-
-<section class="prem" id="premium"><div class="wrap">
-  <div>
-    <h2>열 장으로 깊게 보는<br>심층 리딩</h2>
-    <p>한두 장으로는 부족한 고민이 있죠. 켈틱 크로스 배열로 지금의 상황, 가로막는 것, 숨은 원인부터 결과까지 한 번에 풀어 드려요.</p>
-    <div class="price" id="price"></div>
-    <div class="paybox" id="paybox"></div>
-    <div class="crypto" id="crypto" hidden></div>
-    <p class="note" id="paynote"></p>
-  </div>
-  <ol class="steps">
-    <li><b>1</b><span>질문과 주제를 적고 카드 열 장을 직접 골라요</span></li>
-    <li><b>2</b><span>자리마다 다른 뜻으로 열 장을 하나씩 풀어 드려요</span></li>
-    <li><b>3</b><span>전체 흐름 요약과 지금 할 수 있는 조언을 함께 받아요</span></li>
-    <li><b>4</b><span>결과를 복사해 두고 언제든 다시 볼 수 있어요</span></li>
-  </ol>
-</div></section>
-
-<section class="dict" id="dict"><div class="wrap">
-  <h2>메이저 아르카나 22장</h2>
-  <p style="color:var(--soft)">카드를 누르면 뜻을 볼 수 있어요.</p>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<!-- [광고 자리 2] 두 번째 광고 단위 코드를 아래 div 안에 붙여 넣어요 -->
-<div class="wrap"><div class="ad" id="ad2">광고 자리 2 · 사각형 배너</div></div>
+  <!-- 대화방 -->
+  <section class="scr" id="s-room">
+    <div class="rhead"><div><b id="rtitle"></b> <span id="rcount" style="color:var(--soft);font-size:13px"></span></div><button type="button" class="btn-line" id="leave">나가기</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="send" id="send">
+      <button type="button" class="share" id="share" title="들고 온 카드 보여 주기" aria-label="들고 온 카드 보여 주기">✦</button>
+      <input id="text" maxlength="200" autocomplete="off" placeholder="메시지 입력" aria-label="메시지">
+      <button type="submit" class="btn-lamp">보내기</button>
+    </form>
+  </section>
 </main>
 
-<dialog id="dlg"><div class="d" id="dlgBody"></div><button type="button" class="close" id="dlgClose">닫기</button></dialog>
-
 <footer><div class="wrap">
+  <p>밤 채팅은 재미로 나누는 익명 대화예요. 위험하거나 불법적인 이야기는 신고해 주세요. <a href="rules.html">이용 수칙과 개인정보</a></p>
   <p>한장 타로는 재미와 자기 성찰을 위한 콘텐츠예요. 건강, 법률, 돈에 관한 중요한 결정은 전문가와 상의해 주세요.</p>
   <details><summary>이용 안내 · 환불 규정</summary>
     <p>심층 리딩은 결제 직후 화면에서 바로 열리는 디지털 콘텐츠예요. 열람이 시작된 뒤에는 환불이 어려워요. 결제했는데 화면이 열리지 않으면 아래 연락처로 알려 주세요.</p>
@@ -92,82 +105,156 @@
   <p style="margin-top:14px">© <span id="yr"></span> 한장 타로</p>
 </div></footer>
 
+<dialog id="rep">
+  <h3 id="repTitle">신고하기</h3>
+  <p id="repText" style="color:var(--soft);font-size:14px"></p>
+  <div class="reasons">
+    <label><input type="radio" name="why" value="욕설" checked> 욕설이나 괴롭힘</label>
+    <label><input type="radio" name="why" value="성적인 말"> 성적인 말</label>
+    <label><input type="radio" name="why" value="광고"> 광고나 도배</label>
+    <label><input type="radio" name="why" value="개인정보"> 개인정보 요구</label>
+  </div>
+  <div class="acts"><button type="button" class="btn-lamp" id="repGo">신고하고 가리기</button><button type="button" class="btn-line" id="hideOnly">가리기만</button><button type="button" class="btn-line" id="repNo">취소</button></div>
+</dialog>
+
 <script src="config.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/readings.js"></script>
+<script src="assets/readings2.js"></script>
+<script src="assets/topics.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/chat.js"></script>
 <script>
-{
-  const T = window.TAROT, U = window.TarotUI, C = window.TAROT_CONFIG || {};
-  const $ = s => document.querySelector(s);
-  let topic = 'today', n = 1, picks = [], drawer;
-  const POS = { 1: ['오늘의 카드'], 3: ['지나온 흐름', '지금', '다가올 흐름'] };
-
-  $('#topics').innerHTML = Object.entries(T.topics).map(([k, t]) => `<button type="button" class="chip" data-t="${k}" aria-pressed="${k === topic}">${t.kr}</button>`).join('');
-  $('#topics').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; topic = b.dataset.t; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); };
-  document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; n = +b.dataset.n; document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); };
-
-  function count() { $('#count').innerHTML = picks.length < n ? `마음 가는 카드를 골라 주세요 <b>${picks.length}</b> / ${n}` : '카드를 다 골랐어요'; }
-  function reset() {
-    picks = [];
-    $('#result').innerHTML = '';
-    $('#spread').style.setProperty('--n', n);
-    $('#spread').innerHTML = POS[n].map(p => `<div class="slot"><div class="pos">${p}</div><div class="empty">+</div></div>`).join('');
-    drawer = U.deck($('#deck'), n, onPick, onDone);
-    $('#deck').scrollLeft = ($('#deck').scrollWidth - $('#deck').clientWidth) / 2;
-    count();
-  }
-  function onPick(p, i) {
-    picks.push(p);
-    const s = $('#spread').children[i];
-    s.outerHTML = U.slot(p, POS[n][i]);
-    U.openLast($('#spread'));
-    count();
-  }
-  function onDone(ps) {
-    const q = $('#q').value.trim();
-    const tk = T.topics[topic];
-    const items = ps.map((p, i) => {
-      const tl = U.topicLine(p, topic);
-      const extra = topic === 'today' ? `<p><b>연애</b> ${U.esc(p.card.love)}<br><b>금전</b> ${U.esc(p.card.money)}<br><b>일</b> ${U.esc(p.card.work)}</p>` : `<p><b>${tk.kr}</b> ${U.esc(tl)}</p>`;
-      return `<div class="item"><div class="kw">${POS[n][i]} · ${U.esc(p.card.kw)}</div><h3>${U.esc(p.card.kr)}${p.rev ? ' (역방향)' : ''}</h3><p>${U.esc(U.main(p))}</p>${extra}</div>`;
-    }).join('');
-    const sum = n > 1 ? U.summary(ps) : '';
-    const adv = U.advice(ps[ps.length - 1]);
-    $('#result').innerHTML = `<div class="result" aria-live="polite">
-      <h2>${q ? '“' + U.esc(q) + '”' : tk.kr + ' 풀이'}</h2>
-      ${items}
-      <div class="sum">${sum ? `<p>${U.esc(sum)}</p>` : ''}<p style="margin:0"><b>${U.esc(adv)}</b></p></div>
-      <div class="upsell"><p>더 자세히 알고 싶다면 열 장으로 깊게 볼 수 있어요.</p><a class="btn btn-main" href="#premium">심층 리딩 보기</a></div>
-      <div class="actions"><button type="button" class="btn-main" id="again">다시 뽑기</button><button type="button" class="btn-ghost" id="cp">결과 복사</button></div>
-    </div>`;
-    $('#again').onclick = () => { reset(); $('#draw').scrollIntoView(); };
-    $('#cp').onclick = () => U.copy(`[한장 타로] ${q || tk.kr}\n` + ps.map((p, i) => `${POS[n][i]}: ${p.card.kr}${p.rev ? '(역)' : ''} - ${U.main(p)}`).join('\n') + (sum ? '\n' + sum : '') + '\n' + adv);
-    $('#result').scrollIntoView({ block: 'start' });
-  }
-  $('#auto').onclick = () => drawer.auto();
-  $('#prev').onclick = () => $('#deck').scrollBy({ left: -240 });
-  $('#next').onclick = () => $('#deck').scrollBy({ left: 240 });
-  $('#deck').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('#deck').scrollBy({ left: -120 }); if (e.key === 'ArrowRight') $('#deck').scrollBy({ left: 120 }); });
-
-  /* 결제 버튼: Lemon Squeezy > PayPal > 준비 중 */
-  $('#price').textContent = C.price || '';
-  const pay = C.gumroadLink || C.lemonCheckout || C.paypalLink;
-  const box = $('#paybox');
-  if (pay) box.innerHTML = `<a class="btn btn-main" href="${U.esc(pay)}" target="_blank" rel="noopener">${C.paypalLink && !C.gumroadLink && !C.lemonCheckout ? 'PayPal로 결제하기' : '결제하고 바로 보기'}</a>`;
-  else { box.innerHTML = `<span class="btn btn-main" aria-disabled="true">결제 준비 중</span>`; $('#paynote').textContent = '결제 링크를 곧 열어요.'; }
-  if (C.cryptoAddress) { const c = $('#crypto'); c.hidden = false; c.innerHTML = `<b>코인으로 결제 · ${U.esc(C.cryptoLabel || '')}</b><br><span id="addr">${U.esc(C.cryptoAddress)}</span><br><button type="button" class="btn-ghost" id="cpAddr" style="margin-top:8px">주소 복사</button>`; $('#cpAddr').onclick = () => U.copy(C.cryptoAddress); }
-  if (C.demo) box.insertAdjacentHTML('beforeend', `<a class="btn btn-ghost" href="${U.esc(C.premiumPage || 'premium.html')}">미리보기: 결제 후 화면</a>`);
-
-  /* 카드 사전 */
-  $('#grid').innerHTML = T.majors.map((c, i) => `<button type="button" data-i="${i}">${U.face(c)}<span>${c.kr}</span></button>`).join('');
-  $('#grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = T.majors[+b.dataset.i];
-    $('#dlgBody').innerHTML = `<div>${U.face(c)}</div><div><div class="kw">${U.esc(c.en)} · ${U.esc(c.kw)}</div><h3>${U.esc(c.kr)}</h3><p><b>정방향</b> ${U.esc(c.up)}</p><p><b>역방향</b> ${U.esc(c.rev)}</p><p style="margin:0"><b>연애</b> ${U.esc(c.love)}<br><b>금전</b> ${U.esc(c.money)}<br><b>일</b> ${U.esc(c.work)}</p></div>`;
-    $('#dlg').showModal(); };
-  $('#dlgClose').onclick = () => $('#dlg').close();
-  $('#dlg').onclick = e => { if (e.target === $('#dlg')) $('#dlg').close(); };
+(async () => {
+  const D = window.NightChat, U = window.TarotUI, C = window.TAROT_CONFIG || {}, $ = s => document.querySelector(s);
+  const esc = U.esc;
   $('#yr').textContent = new Date().getFullYear();
-  reset();
-}
+  if (C.contact) $('#contact').textContent = C.contact;
+  const tarot = 'tarot.html#draw';
+
+  /* 무료 타로에서 뽑은 카드 (하루 동안 기억해요) */
+  const carry = D.carried();
+  const cardName = c => c.name + (c.rev ? ' (역방향)' : '');
+  if (carry) $('#carry').textContent = `들고 온 카드 · ${cardName(carry)}`;
+
+  const be = await D.backend();
+  $('#demoBadge').hidden = !(be && be.demo);
+  const [h0, h1] = D.HOURS;
+  const hh = h => h === 0 ? '자정' : h < 12 ? `새벽 ${h}시` : h === 12 ? '낮 12시' : `밤 ${h - 12}시`;
+  $('#hours').textContent = `${hh(h0)}에 불이 켜지고 ${hh(h1)}에 닫히는 고민 수다방이에요. 잠 못 드는 사람끼리 오늘 뽑은 카드를 들고 이름 없이 이야기해요.`;
+
+  /* 아직 연결 전이면 입구만 보여 줘요 */
+  if (!be) { $('#entry').hidden = true; $('#soon').hidden = false; $('#clock').innerHTML = '곧 문을 열어요<small>COMING SOON</small>'; return; }
+  const preview = be.demo;
+
+  function clock() {
+    if (D.isOpen()) { $('#clock').innerHTML = `지금 불 켜져 있어요<small>OPEN NOW</small>`; return true; }
+    const s = Math.floor(D.untilOpen() / 1000), p = n => String(n).padStart(2, '0');
+    $('#clock').innerHTML = `${p(s / 3600 | 0)}:${p(s / 60 % 60 | 0)}:${p(s % 60)}<small>불 켜지기까지</small>`;
+    return false;
+  }
+  let open = clock(); setInterval(() => { open = clock(); gate(); }, 1000);
+
+  let nick = sessionStorage.getItem('hanjang_nick') || D.nick();
+  const showNick = () => { $('#nick').textContent = nick; };
+  showNick();
+  $('#reroll').onclick = () => { nick = D.nick(); showNick(); };
+  function gate() {
+    $('#enter').disabled = !($('#agree').checked && (open || preview));
+    $('#enter').textContent = open || !preview ? '들어가기' : '미리보기로 들어가기';
+  }
+  $('#agree').onchange = gate; gate();
+
+  const show = id => document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  let me, stopList, stopRoom, stopWait, room;
+  const hidden = new Set(JSON.parse(localStorage.getItem('hanjang_hidden') || '[]'));
+
+  function lobby() {
+    show('s-lobby');
+    stopList = be.listRooms(list => {
+      $('#rooms').innerHTML = list.map(r => `<li><button type="button" data-id="${esc(r.id)}"><span>${esc(r.title)}<small>${esc(r.desc)}</small></span><em>${r.count}명</em></button></li>`).join('');
+      $('#rooms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = list.find(x => x.id === b.dataset.id); if (r) enter(r); };
+    });
+  }
+
+  $('#enter').onclick = async () => {
+    $('#enter').disabled = true;
+    try { me = await be.start(nick); } catch (e) { $('#enter').textContent = '연결이 안 돼요. 잠시 뒤 다시 눌러 주세요'; $('#enter').disabled = false; return; }
+    sessionStorage.setItem('hanjang_nick', nick);
+    $('#me').textContent = nick;
+    lobby();
+  };
+
+  $('#goMake').onclick = () => $('#mkform').classList.toggle('on');
+  $('#mkform').onsubmit = async e => { e.preventDefault(); const t = D.clean($('#mkTitle').value).slice(0, 30); if (!t) return; const r = await be.createRoom(t, +$('#mkCap').value); enter(r); };
+
+  const RAND = '<b>랜덤 1:1</b><small>모르는 한 사람과 바로 이어져요</small>';
+  $('#goRandom').onclick = () => {
+    if (stopWait) { stopWait(); stopWait = null; $('#goRandom').innerHTML = RAND; return; }
+    $('#goRandom').innerHTML = '<b>이어 줄 사람 찾는 중…</b><small>한 번 더 누르면 그만 찾아요</small>';
+    stopWait = be.random(r => { stopWait = null; $('#goRandom').innerHTML = RAND; enter(r, true); });
+  };
+
+  /* 메시지 그리기 */
+  const seen = new Set();
+  function add(m) {
+    if (m.id && seen.has(m.id)) return; if (m.id) seen.add(m.id);
+    if (m.uid && hidden.has(m.uid)) return;
+    const log = $('#log'), el = document.createElement('div');
+    if (m.sys) { el.className = 'sys'; el.innerHTML = m.html || esc(m.text); }
+    else {
+      const mine = me && m.uid === me.uid;
+      el.className = 'm' + (mine ? ' me' : '');
+      let body = `<div class="t">${esc(D.clean(m.text || ''))}</div>`;
+      if (m.card && m.card.name) {
+        const c = m.card;
+        const known = D.byName(String(c.name));
+        body = `<div class="cardmsg"><span class="mini${c.rev ? ' r' : ''}" aria-hidden="true">${known ? U.face(known) : '✦'}</span><div><b>${esc(D.clean(String(c.name)).slice(0, 12))}${c.rev ? ' (역방향)' : ''}</b><br><span style="color:var(--soft);font-size:13px">${esc(D.clean(String(c.topic || '오늘의 카드')).slice(0, 12))}</span><br><a href="${tarot}">나도 한 장 뽑기</a></div></div>`;
+      }
+      el.innerHTML = `<div class="n">${esc(m.nick || '익명')}${mine ? '' : '<button type="button" aria-label="신고하거나 가리기">⋯</button>'}</div>${body}`;
+      if (!mine) el.querySelector('button').onclick = () => report(m);
+    }
+    const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 120;
+    log.append(el);
+    if (atEnd || (me && m.uid === me.uid)) el.scrollIntoView({ block: 'end' });
+  }
+
+  function enter(r, one) {
+    room = r; seen.clear();
+    if (stopList) { stopList(); stopList = null; }
+    $('#log').innerHTML = '';
+    $('#rtitle').textContent = one ? `${r.partner} 님과 1:1` : r.title;
+    $('#rcount').textContent = one ? '' : `${r.count || 1}명`;
+    show('s-room');
+    stopRoom = one ? be.joinOne(r, add) : be.join(r, add);
+    $('#text').focus();
+  }
+
+  /* 보내기: 1.5초에 한 번까지 */
+  let last = 0;
+  $('#send').onsubmit = async e => {
+    e.preventDefault();
+    const t = D.clean($('#text').value);
+    if (!t || Date.now() - last < 1500) return;
+    last = Date.now(); $('#text').value = '';
+    await be.send(room, { text: t }, add);
+  };
+  $('#share').onclick = async () => {
+    if (!carry) { add({ sys: true, html: `아직 들고 온 카드가 없어요. <a href="${tarot}">무료 타로</a>에서 한 장 뽑고 '밤 채팅 가기'를 누르면 여기서 보여 줄 수 있어요.` }); return; }
+    if (Date.now() - last < 1500) return; last = Date.now();
+    await be.send(room, { text: '오늘 뽑은 카드예요', card: { name: carry.name, rev: !!carry.rev, topic: carry.topic || '' } }, add);
+  };
+
+  $('#leave').onclick = () => { if (stopRoom) stopRoom(); be.leave(); lobby(); };
+
+  /* 신고와 가리기 */
+  let target = null;
+  function report(m) { target = m; $('#repTitle').textContent = `${m.nick || '익명'} 님`; $('#repText').textContent = `“${D.clean(m.text || '').slice(0, 80)}”`; $('#rep').showModal(); }
+  const hide = () => { hidden.add(target.uid); localStorage.setItem('hanjang_hidden', JSON.stringify([...hidden])); add({ sys: true, text: `${target.nick} 님의 말을 이제 내 화면에서 가려요.` }); };
+  $('#repGo').onclick = async () => { const why = document.querySelector('input[name=why]:checked').value; await be.report(room, target, why); hide(); $('#rep').close(); add({ sys: true, text: '신고를 접수했어요. 확인한 뒤 조치할게요.' }); };
+  $('#hideOnly').onclick = () => { hide(); $('#rep').close(); };
+  $('#repNo').onclick = () => $('#rep').close();
+})();
 </script>
 </body>
 </html>

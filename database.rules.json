@@ -1,0 +1,59 @@
+{
+  "rules": {
+    "rooms": {
+      ".read": "auth != null",
+      "$room": {
+        ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['title', 'cap', 'owner', 'at'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "cap": {
+          ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 20"
+        },
+        "owner": {
+          ".validate": "newData.val() === auth.uid"
+        }
+      }
+    },
+    "members": {
+      ".read": "auth != null",
+      "$room": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.child('nick').isString() && newData.child('nick').val().length <= 20"
+        }
+      }
+    },
+    "msgs": {
+      "$room": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "at"
+        ],
+        "$msg": {
+          ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid",
+          ".validate": "newData.hasChildren(['uid', 'nick', 'text', 'at']) && newData.child('text').isString() && newData.child('text').val().length <= 200 && newData.child('nick').val().length <= 20",
+          "card": {
+            ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length <= 12 && (!newData.child('topic').exists() || (newData.child('topic').isString() && newData.child('topic').val().length <= 12)) && (!newData.child('rev').exists() || newData.child('rev').isBoolean())"
+          }
+        }
+      }
+    },
+    "queue": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "at"
+      ],
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || (data.exists() && !data.child('room').exists() && newData.child('room').exists()))"
+      }
+    },
+    "reports": {
+      "$id": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.child('by').val() === auth.uid"
+      }
+    }
+  }
+}

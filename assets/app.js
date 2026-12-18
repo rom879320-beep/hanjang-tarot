@@ -48,8 +48,8 @@ ${m()}${dots}
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   /* 카드 뽑기: 덱을 펼치고 need장을 고르면 onDone 호출 */
-  function deck(el, need, onPick, onDone) {
-    const cards = shuffle(T.deck);
+  function deck(el, need, onPick, onDone, exclude) {
+    const cards = shuffle(exclude ? T.deck.filter(c => !exclude.includes(c.id)) : T.deck);
     const picks = [];
     el.innerHTML = cards.map((c, i) => `<button class="back" data-i="${i}" aria-label="${i + 1}번째 카드 고르기"></button>`).join('');
     el.onclick = e => {
@@ -71,14 +71,24 @@ ${m()}${dots}
   }
   function openLast(container) { const f = container.querySelectorAll('.flip'); const last = f[f.length - 1]; requestAnimationFrame(() => setTimeout(() => last && last.classList.add('open'), 60)); }
 
+  /* 세부 주제마다 쓰는 풀이 칸이 달라요 (연애, 재회, 학업, 금전, 일, 인간관계) */
   const topicLine = (p, topic) => {
-    const k = (T.topics[topic] || T.topics.today).key;
-    if (k === 'up') return '';
-    const base = p.card[k];
-    return p.rev ? `${base} 다만 지금은 카드가 뒤집혀 나와서, 이 흐름이 늦게 오거나 약하게 올 수 있어요.` : base;
+    const t = T.topics[T.topicAlias ? T.topicAlias(topic) : topic];
+    const k = t && t.f;
+    if (!k) return '';
+    return p.rev ? (p.card[k + 'R'] || p.card[k]) : p.card[k];
   };
   const main = p => p.rev ? p.card.rev : p.card.up;
 
+  const fin = w => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+  const I = w => w + (fin(w) ? '이' : '가');
+  const ess = p => p.rev ? p.card.essR : p.card.ess;
+  const SUIT = {
+    W: '완드가 많이 나왔어요. 머리보다 마음과 행동이 먼저 움직이는 문제예요.',
+    C: '컵이 많이 나왔어요. 결국 감정이 핵심인 이야기예요.',
+    S: '소드가 많이 나왔어요. 생각과 말, 그리고 오해가 이 일을 좌우해요.',
+    P: '펜타클이 많이 나왔어요. 마음만큼이나 현실적인 조건이 중요해요.'
+  };
   function summary(picks) {
     const majors = picks.filter(p => p.card.major).length;
     const revs = picks.filter(p => p.rev).length;
@@ -86,20 +96,49 @@ ${m()}${dots}
     const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
     const out = [];
     if (majors >= Math.ceil(picks.length / 2)) out.push(`메이저 카드가 ${majors}장이나 나왔어요. 작은 일이 아니라 삶의 큰 흐름이 움직이는 때예요.`);
-    else if (majors === 0) out.push('메이저 카드가 없어요. 큰 운명보다 내 선택과 생활로 바꿀 수 있는 이야기예요.');
-    if (top && top[1] >= 2) { const s = T.suits.find(x => x.key === top[0]); out.push(`${s.kr} 카드가 많아서 ${s.d} 쪽이 이번 질문의 중심이에요.`); }
-    if (revs >= Math.ceil(picks.length / 2)) out.push('뒤집힌 카드가 많아요. 밀어붙이기보다 속도를 늦추고 정리하면 길이 보여요.');
-    else if (revs === 0) out.push('뒤집힌 카드가 하나도 없어요. 흐름이 막힘없이 잘 통하고 있어요.');
+    else if (majors === 0 && picks.length > 1) out.push('메이저 카드가 없어요. 정해진 운명보다 내 선택으로 충분히 바꿀 수 있는 이야기예요.');
+    if (top && top[1] >= Math.max(2, Math.ceil(picks.length / 3))) out.push(SUIT[top[0]]);
+    if (picks.length > 1 && revs >= Math.ceil(picks.length / 2)) out.push('뒤집힌 카드가 많아요. 밀어붙이기보다 속도를 늦추고 정리하면 길이 보여요.');
+    else if (picks.length > 1 && revs === 0) out.push('뒤집힌 카드가 하나도 없어요. 흐름이 막힘없이 잘 통하고 있어요.');
     return out.join(' ');
   }
-  const obj = w => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0 ? '을' : '를'); };
-  function advice(p) {
-    return p.rev ? `조언: "${p.card.kr}" 카드가 뒤집혀 나왔으니, 지금 붙잡고 있는 것 하나를 내려놓는 데서 시작해 봐요.`
-                 : `조언: "${p.card.kr}"의 키워드인 ${obj(p.card.kw.split(' · ')[0])} 오늘 할 수 있는 작은 행동 하나로 옮겨 봐요.`;
+  /* 받침에 맞춰 조사를 붙여요 */
+  const JO = {
+    '이': w => fin(w) ? '이' : '가', '은': w => fin(w) ? '은' : '는', '을': w => fin(w) ? '을' : '를',
+    '과': w => fin(w) ? '과' : '와', '이에요': w => fin(w) ? '이에요' : '예요',
+    '로': w => { const c = w.charCodeAt(w.length - 1); const j = (c - 0xAC00) % 28; return fin(w) && j !== 8 ? '으로' : '로'; }
+  };
+  /* 세부 주제의 이야기 문장에 카드 핵심어를 채워요 */
+  function fill(tpl, ps) {
+    return tpl.replace(/\{(\d)(?:\|([^}]+))?\}/g, (m, i, j) => { const w = ess(ps[+i]); return w + (j && JO[j] ? JO[j](w) : ''); });
   }
+  /* 큰 주제 칩과 세부 주제 칩을 그려요 */
+  function topicPicker(gEl, sEl, cur, onChange) {
+    let topic = T.topicAlias(cur), group = T.groupOf(topic);
+    const draw = () => {
+      gEl.innerHTML = T.groups.map(g => `<button type="button" class="chip" data-g="${g.k}" aria-pressed="${g.k === group}">${esc(g.kr)}</button>`).join('');
+      const g = T.groups.find(x => x.k === group);
+      sEl.hidden = g.subs.length < 2;
+      sEl.innerHTML = g.subs.length < 2 ? '' : g.subs.map(k => `<button type="button" class="sub" data-t="${k}" aria-pressed="${k === topic}">${esc(T.topics[k].kr)}</button>`).join('');
+    };
+    gEl.onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; group = b.dataset.g; topic = T.groups.find(x => x.k === group).subs[0]; draw(); onChange(topic); };
+    sEl.onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; topic = b.dataset.t; draw(); onChange(topic); };
+    draw();
+    return { get: () => topic };
+  }
+  /* 세 장 흐름을 한 문단 이야기로 엮어요 */
+  function story3(ps) {
+    return `지나온 흐름에는 ${I(ess(ps[0]))} 있었고, 지금은 ${ess(ps[1])}의 한가운데에 있어요. 이대로 가면 ${ess(ps[2])} 쪽으로 흘러가요.`;
+  }
+  /* 열 장을 한 문단 이야기로 엮어요 */
+  function story10(ps) {
+    return `지금의 나는 ${ess(ps[0])}의 한가운데에 있어요. 그 앞을 ${I(ess(ps[1]))} 가로막고 있고, 이 일의 뿌리에는 ${I(ess(ps[3]))} 있어요. ` +
+      `곧 ${I(ess(ps[5]))} 다가오고, 주변에서는 ${I(ess(ps[7]))} 영향을 줘요. 지금 흐름대로 가면 ${ess(ps[9])}에 닿아요.`;
+  }
+  function advice(p) { return '오늘의 조언: ' + (p.rev ? p.card.advR : p.card.adv); }
 
   function toast(msg) { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); } t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); }
   function copy(text) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('결과를 복사했어요')).catch(() => toast('복사가 안 돼요. 길게 눌러 복사해 주세요')); }
 
-  return { face, deck, slot, openLast, topicLine, main, summary, advice, toast, copy, esc, shuffle };
+  return { face, deck, slot, openLast, topicLine, main, summary, story3, story10, ess, advice, fill, topicPicker, toast, copy, esc, shuffle };
 })();

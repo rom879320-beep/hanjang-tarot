@@ -14,7 +14,7 @@
 <body>
 <header><div class="wrap">
   <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ff5d73"/><circle cx="21" cy="12" r="10" fill="#17121f"/></svg>한장 타로</a>
-  <nav><a href="index.html#draw">무료 타로</a><a href="index.html#dict">카드 사전</a></nav>
+  <nav><a href="index.html">밤 채팅</a><a href="tarot.html#draw">무료 타로</a><a href="tarot.html#dict">카드 사전</a></nav>
 </div></header>
 
 <main>
@@ -29,7 +29,9 @@
       <textarea id="q" class="ask" rows="2" maxlength="160" placeholder="예: 지금 회사를 계속 다니는 게 맞을까요?"></textarea>
     </div>
   </div>
-  <div class="chips" id="topics" role="group" aria-label="주제 고르기"></div>
+  <p class="carry" id="carrynote" hidden></p>
+<div class="chips" id="topics" role="group" aria-label="주제 고르기"></div>
+<div class="subs" id="subs" role="group" aria-label="세부 주제 고르기"></div>
 
   <div class="table">
     <div class="table-head">
@@ -51,6 +53,9 @@
 
 <script src="config.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/readings.js"></script>
+<script src="assets/readings2.js"></script>
+<script src="assets/topics.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
@@ -68,48 +73,61 @@
     ['희망과 걱정', '기대하면서도 두려워하는 것이에요.'],
     ['결과', '지금 흐름대로 가면 닿게 될 곳이에요.']
   ];
-  let topic = 'today', picks = [], drawer;
-  const topics = Object.assign({}, T.topics); topics.today = { kr: '종합', key: 'up' };
-  $('#topics').innerHTML = Object.entries(topics).map(([k, t]) => `<button type="button" class="chip" data-t="${k}" aria-pressed="${k === topic}">${t.kr}</button>`).join('');
-  $('#topics').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; topic = b.dataset.t; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); if (picks.length === 10) render(picks); };
-
-  function count() { $('#count').innerHTML = picks.length < 10 ? `열 장을 골라 주세요 <b>${picks.length}</b> / 10` : '열 장을 다 골랐어요'; }
-  function reset() {
-    picks = [];
-    $('#result').innerHTML = '';
-    $('#spread').innerHTML = POS.map(p => `<div class="slot"><div class="pos">${p[0]}</div><div class="empty">+</div></div>`).join('');
-    drawer = U.deck($('#deck'), 10, onPick, render);
-    count();
-  }
-  function onPick(p, i) {
-    picks.push(p);
-    $('#spread').children[i].outerHTML = U.slot(p, (i + 1) + '. ' + POS[i][0]);
-    U.openLast($('#spread'));
-    count();
-  }
-  function render(ps) {
-    const q = $('#q').value.trim();
-    const tk = topics[topic];
-    const items = ps.map((p, i) => {
-      const tl = U.topicLine(p, topic);
-      return `<div class="item"><div class="kw">${i + 1}. ${POS[i][0]} · ${U.esc(p.card.kw)}</div><h3>${U.esc(p.card.kr)}${p.rev ? ' (역방향)' : ''}</h3><p>${POS[i][1]} ${U.esc(U.main(p))}</p>${tl ? `<p><b>${tk.kr}</b> ${U.esc(tl)}</p>` : ''}</div>`;
-    }).join('');
-    const now = ps[0], block = ps[1], out = ps[9];
-    const answer = `한 줄로 보면, 지금의 나는 "${now.card.kr}", 걸림돌은 "${block.card.kr}", 이대로 가면 "${out.card.kr}"${out.rev ? '(역방향)' : ''}에 닿아요. ${out.rev ? '결과 카드가 뒤집혀 있어 아직 바꿀 여지가 커요.' : '결과 카드가 바로 서 있어 흐름을 믿고 가도 좋아요.'}`;
-    const sum = U.summary(ps);
-    const adv = U.advice(ps[6]);
-    $('#result').innerHTML = `<div class="result" aria-live="polite">
-      <h2>${q ? '“' + U.esc(q) + '”' : tk.kr + ' 심층 리딩'}</h2>
-      <div class="sum"><p><b>${U.esc(answer)}</b></p><p style="margin:0">${U.esc(sum)}</p></div>
-      ${items}
-      <div class="sum"><p style="margin:0"><b>${U.esc(adv)}</b></p></div>
-      <div class="actions"><button type="button" class="btn-main" id="cp">결과 복사</button><button type="button" class="btn-ghost" id="again">처음부터 다시</button></div>
-    </div>`;
-    $('#cp').onclick = () => U.copy(`[한장 타로 심층 리딩] ${q || tk.kr}\n${answer}\n${sum}\n` + ps.map((p, i) => `${i + 1}. ${POS[i][0]}: ${p.card.kr}${p.rev ? '(역)' : ''} - ${U.main(p)}`).join('\n') + '\n' + adv);
-    $('#again').onclick = () => { reset(); window.scrollTo(0, 0); };
-    $('#result').scrollIntoView({ block: 'start' });
-  }
-  $('#auto').onclick = () => drawer.auto();
+  let topic = 'today', picks = [], drawer, carry = null;
+const topics = T.topics;
+/* 무료 풀이에서 넘어온 카드가 있으면 첫 자리에 놓아요 (7일 안) */
+try { const c = JSON.parse(localStorage.getItem('hanjang_carry') || 'null'); const card = c && T.deck.find(x => x.id === c.id); if (card && Date.now() - c.t < 7 * 864e5) { carry = { card, rev: !!c.rev }; if (c.q) $('#q').value = c.q; if (c.topic) topic = T.topicAlias(c.topic); } } catch (e) {}
+U.topicPicker($('#topics'), $('#subs'), topic, t => { topic = t; if (picks.length === 10) render(picks); });
+function count() { $('#count').innerHTML = picks.length < 10 ? `열 장을 골라 주세요 <b>${picks.length}</b> / 10` : '열 장을 다 골랐어요'; }
+function reset() {
+picks = [];
+$('#result').innerHTML = '';
+$('#spread').innerHTML = POS.map(p => `<div class="slot"><div class="pos">${p[0]}</div><div class="empty">+</div></div>`).join('');
+if (carry) {
+picks.push(carry);
+$('#spread').children[0].outerHTML = U.slot(carry, '1. ' + POS[0][0]);
+U.openLast($('#spread'));
+$('#carrynote').innerHTML = `무료 풀이에서 뽑은 <b>${U.esc(carry.card.kr)}</b> 카드가 첫 자리에 놓였어요. 나머지 아홉 장을 골라 주세요. <button type="button" class="linkbtn" id="fresh">열 장 모두 새로 뽑기</button>`;
+$('#carrynote').hidden = false;
+$('#fresh').onclick = () => { carry = null; try { localStorage.removeItem('hanjang_carry'); } catch (e) {} $('#carrynote').hidden = true; reset(); };
+drawer = U.deck($('#deck'), 9, (p, i) => onPick(p, i + 1), ps => render([carry].concat(ps)), [carry.card.id]);
+} else {
+drawer = U.deck($('#deck'), 10, onPick, render);
+}
+count();
+}
+function onPick(p, i) {
+if (picks.length <= i) picks.push(p);
+$('#spread').children[i].outerHTML = U.slot(p, (i + 1) + '. ' + POS[i][0]);
+U.openLast($('#spread'));
+count();
+}
+function render(ps) {
+picks = ps;
+const q = $('#q').value.trim();
+const tk = topics[topic];
+const items = ps.map((p, i) => {
+const tl = U.topicLine(p, topic);
+return `<div class="item"><div class="kw">${i + 1}. ${POS[i][0]} · ${U.esc(p.card.kw)}</div><h3>${U.esc(p.card.kr)}${p.rev ? ' (역방향)' : ''}</h3><p>${POS[i][1]} ${U.esc(U.main(p))}</p>${tl ? `<p><b>${tk.kr}</b> ${U.esc(tl)}</p>` : ''}</div>`;
+}).join('');
+const out = ps[9];
+const story = U.story10(ps);
+const outLine = U.topicLine(out, topic) || U.main(out);
+const answer = `결과 자리의 ${out.card.kr}${out.rev ? '(역방향)' : ''} 카드는 이렇게 말해요. ${outLine} ${out.rev ? '결과 카드가 뒤집혀 있어서 아직 바꿀 여지가 커요.' : '결과 카드가 바로 서 있어서 지금 흐름을 믿고 가도 좋아요.'}`;
+const sum = U.summary(ps);
+const adv = U.advice(ps[6]);
+$('#result').innerHTML = `<div class="result" aria-live="polite">
+<h2>${q ? '“' + U.esc(q) + '”' : tk.kr + ' 심층 리딩'}</h2>
+<div class="sum"><p><b>${U.esc(story)}</b></p><p>${U.esc(answer)}</p>${sum ? `<p style="margin:0">${U.esc(sum)}</p>` : ''}</div>
+${items}
+<div class="sum"><p style="margin:0"><b>${U.esc(adv)}</b></p></div>
+<div class="actions"><button type="button" class="btn-main" id="cp">결과 복사</button><button type="button" class="btn-ghost" id="again">처음부터 다시</button></div>
+</div>`;
+$('#cp').onclick = () => U.copy(`[한장 타로 심층 리딩] ${q || tk.kr}\n${story}\n${answer}\n` + ps.map((p, i) => `${i + 1}. ${POS[i][0]}: ${p.card.kr}${p.rev ? '(역)' : ''} - ${U.main(p)}`).join('\n') + '\n' + adv);
+$('#again').onclick = () => { carry = null; try { localStorage.removeItem('hanjang_carry'); } catch (e) {} $('#carrynote').hidden = true; reset(); window.scrollTo(0, 0); };
+$('#result').scrollIntoView({ block: 'start' });
+}
+$('#auto').onclick = () => drawer.auto();
   $('#prev').onclick = () => $('#deck').scrollBy({ left: -240 });
   $('#next').onclick = () => $('#deck').scrollBy({ left: 240 });
   reset();
