@@ -4,7 +4,7 @@ window.TAROT_CONFIG = {
   price: '$2.99',            // 심층 리딩 가격 (버튼과 안내에 표시)
 
   // 1순위: Gumroad 상품 링크 (유니가 만든 $2.99 심층 리딩 상품)
-  gumroadLink: '',           // 예: 'https://아이디.gumroad.com/l/상품코드'
+  gumroadLink: 'https://romulus22.gumroad.com/l/hanjang-tarot',           // 예: 'https://아이디.gumroad.com/l/상품코드'
 
   // 2순위: Lemon Squeezy 결제 링크 (나중에 가게 승인 나면 여기에 넣기)
   lemonCheckout: '',         // 예: 'https://내가게.lemonsqueezy.com/buy/....'
