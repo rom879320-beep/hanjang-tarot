@@ -20,7 +20,7 @@ window.TAROT_CONFIG = {
   premiumPage: 'premium.html',
 
   // 밤 채팅이 열리는 시간 (24시간 기준, [여는 시각, 닫는 시각])
-  chatHours: [22, 4],
+  chatHours: [22, 7],
 
   // 밤 채팅 연결: Firebase 콘솔 '웹 앱 추가'에서 나오는 firebaseConfig 값을 그대로 넣어요.
   // 비워 두면 첫 화면 채팅은 '곧 문을 열어요'로 보이고, 타로·운세는 그대로 쓸 수 있어요.

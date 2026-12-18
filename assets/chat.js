@@ -123,8 +123,8 @@ window.NightChat = (() => {
     } catch (e) { return null; }
   }
 
-  /* 운영 시간 (기본 밤 10시 ~ 새벽 4시) */
-  const HOURS = C.chatHours || [22, 4];
+  /* 운영 시간 (기본 밤 10시 ~ 아침 7시) */
+  const HOURS = C.chatHours || [22, 7];
   function isOpen(d = new Date()) { const h = d.getHours(); return HOURS[0] > HOURS[1] ? (h >= HOURS[0] || h < HOURS[1]) : (h >= HOURS[0] && h < HOURS[1]); }
   function untilOpen(d = new Date()) { const o = new Date(d); o.setHours(HOURS[0], 0, 0, 0); if (o <= d) o.setDate(o.getDate() + 1); return o - d; }
 
