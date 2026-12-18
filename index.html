@@ -2,6 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="https://hanjangtarot.dpdns.org/">
+<link rel="alternate" hreflang="en" href="https://hanjangtarot.dpdns.org/en/">
+<link rel="alternate" hreflang="ja" href="https://hanjangtarot.dpdns.org/ja/">
+<link rel="alternate" hreflang="x-default" href="https://hanjangtarot.dpdns.org/">
+<script src="/assets/lang.js?v=1"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>한장 타로 | 밤 10시에 열리는 익명 고민 수다방</title>
 <meta name="description" content="밤 10시부터 아침 7시까지, 이름 없이 모여 오늘 뽑은 타로 카드로 수다 떠는 익명 채팅. 무료 타로, 오늘의 운세, 별자리, 띠별 운세도 함께.">
@@ -12,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/chat.css?v=3">
-<link rel="stylesheet" href="assets/theme.css?v=1">
+<link rel="stylesheet" href="assets/theme.css?v=2">
 <!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
 </head>
 <body>
@@ -137,7 +143,7 @@
 
   /* 무료 타로에서 뽑은 카드 (하루 동안 기억해요) */
   const carry = D.carried();
-  const cardName = c => c.name + (c.rev ? ' (역방향)' : '');
+  const cardName = c => (c.label || c.name) + (c.rev ? ' (역방향)' : '');
   if (carry) $('#carry').textContent = `들고 온 카드 · ${cardName(carry)}`;
 
   const be = await D.backend();
@@ -206,7 +212,7 @@
       if (m.card && m.card.name) {
         const c = m.card;
         const known = D.byName(String(c.name));
-        body = `<div class="cardmsg"><span class="mini${c.rev ? ' r' : ''}" aria-hidden="true">${known ? U.face(known) : '✦'}</span><div><b>${esc(D.clean(String(c.name)).slice(0, 12))}${c.rev ? ' (역방향)' : ''}</b><br><span style="color:var(--soft);font-size:13px">${esc(D.clean(String(c.topic || '오늘의 카드')).slice(0, 12))}</span><br><a href="${tarot}">나도 한 장 뽑기</a></div></div>`;
+        body = `<div class="cardmsg"><span class="mini${c.rev ? ' r' : ''}" aria-hidden="true">${known ? U.face(known) : '✦'}</span><div><b>${esc(known ? known.kr : D.clean(String(c.name)).slice(0, 12))}${c.rev ? ' (역방향)' : ''}</b><br><span style="color:var(--soft);font-size:13px">${esc(D.clean(String(c.topic ? D.topicLabel(c.topic) : '오늘의 카드')).slice(0, 16))}</span><br><a href="${tarot}">나도 한 장 뽑기</a></div></div>`;
       }
       el.innerHTML = `<div class="n">${esc(m.nick || '익명')}${mine ? '' : '<button type="button" aria-label="신고하거나 가리기">⋯</button>'}</div>${body}`;
       if (!mine) el.querySelector('button').onclick = () => report(m);

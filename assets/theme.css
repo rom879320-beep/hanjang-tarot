@@ -104,3 +104,8 @@ nav a{color:var(--soft)}nav a:hover,nav a[aria-current=page]{color:var(--ink);ba
 /* 대화상자 · 바닥글 */
 footer{border-top:1px solid var(--thin)}
 .toast{background:var(--blush);color:#2a0f1a}
+/* 언어 고르기 */
+.langs{display:flex;gap:2px;align-items:center;font-size:13px;border:1px solid var(--thin);border-radius:999px;padding:2px}
+.langs a{color:var(--soft);text-decoration:none;padding:5px 10px;border-radius:999px;min-height:28px;display:inline-flex;align-items:center}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current]{background:var(--blush);color:#2a0f1a}

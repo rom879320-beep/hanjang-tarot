@@ -2,6 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="https://hanjangtarot.dpdns.org/tarot.html">
+<link rel="alternate" hreflang="en" href="https://hanjangtarot.dpdns.org/en/tarot.html">
+<link rel="alternate" hreflang="ja" href="https://hanjangtarot.dpdns.org/ja/tarot.html">
+<link rel="alternate" hreflang="x-default" href="https://hanjangtarot.dpdns.org/tarot.html">
+<script src="/assets/lang.js?v=1"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>무료 타로 | 한장 타로</title>
 <meta name="claude:search" content="무료로 타로 카드를 직접 골라 연애, 재회, 금전, 일 운세를 보는 한국어 타로 사이트예요. 밤하늘 같은 짙은 보라 바탕에 카드를 펼쳐 한 장이나 세 장을 뽑으면 카드가 뒤집히며 풀이가 나와요. 열 장으로 보는 유료 심층 리딩과 메이저 카드 사전, 광고 자리가 있어요. 타로 점, 운세, 오늘의 카드.">
@@ -10,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/theme.css?v=1">
+<link rel="stylesheet" href="assets/theme.css?v=2">
 <!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
 </head>
 <body>
@@ -172,7 +178,7 @@ ${items}
 ${lockBox}
 <div class="actions"><button type="button" class="btn-main" id="again">다시 뽑기</button><button type="button" class="btn-ghost" id="cp">결과 복사</button><a class="btn btn-ghost" href="index.html">이 카드 들고 밤 채팅 가기</a></div>
 </div>`;
-try { localStorage.setItem('hanjang_share', JSON.stringify({ topic: tk.kr, id: key.card.id, rev: key.rev, t: Date.now() })); } catch (e) {}
+try { localStorage.setItem('hanjang_share', JSON.stringify({ topic: tk.kr, tk: topic, id: key.card.id, rev: key.rev, t: Date.now() })); } catch (e) {}
 $('#again').onclick = () => { reset(); $('#draw').scrollIntoView(); };
 $('#cp').onclick = () => U.copy(`[한장 타로] ${q || tk.kr}\n` + ps.map((p, i) => `${posFor()[i]}: ${p.card.kr}${p.rev ? '(역)' : ''} - ${U.main(p)}`).join('\n') + (story ? '\n' + story : '') + '\n' + adv);
 $('#result').scrollIntoView({ block: 'start' });

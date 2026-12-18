@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="https://hanjangtarot.dpdns.org/tarot.html">
+<link rel="alternate" hreflang="en" href="https://hanjangtarot.dpdns.org/en/tarot.html">
+<link rel="alternate" hreflang="ja" href="https://hanjangtarot.dpdns.org/ja/tarot.html">
+<link rel="alternate" hreflang="x-default" href="https://hanjangtarot.dpdns.org/tarot.html">
+<script src="/assets/lang.js?v=1"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tarot | Hanjang Tarot</title>
+<meta name="claude:search" content="A free tarot site where you pick your own cards for readings on love, getting back together, money and work. Cards spread out on a deep purple, night-sky background. Draw one or three and they flip over to reveal your reading. There is also a paid 10-card Deep Reading, a Major Arcana card dictionary and ad space. Tarot reading, fortune telling, card of the day.">
+<meta name="description" content="One question on your mind. Pick your own cards for a free tarot reading on love, getting back together, money and work, plus a 10-card Deep Reading.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f6c6c8'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%232a0f1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/theme.css?v=2">
+<!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#f6c6c8"/><circle cx="21" cy="12" r="10" fill="#2a0f1a"/></svg>Hanjang Tarot</a>
+  <nav><a href="index.html">Night Chat</a><a href="#draw">Free Tarot</a><a href="fortune.html#today">Today's Fortune</a><a href="fortune.html#star">Horoscope</a><a href="fortune.html#tti">Chinese Zodiac</a><a href="#premium">Deep Reading</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="draw"><div class="wrap">
+  <ul class="menu" aria-label="Free menu">
+    <li><a href="#draw"><b>Tarot · one card or three</b><span>Pick the cards for your question yourself</span></a></li>
+    <li><a href="fortune.html#today"><b>Today's Fortune</b><span>Just enter your birthday to see your day</span></a></li>
+    <li><a href="fortune.html#star"><b>Horoscope</b><span>Today for all twelve signs</span></a></li>
+    <li><a href="fortune.html#tti"><b>Chinese Zodiac</b><span>Your day, by the year you were born</span></a></li>
+    <li class="night"><a href="index.html"><b>Night Chat</b><span>Bring your card and chat anonymously</span></a></li>
+  </ul>
+  <div class="hero-top">
+    <div>
+      <h1>One question on your mind.<br>One card is all it takes to start.</h1>
+      <p class="lead">Think of your question and pick the card that calls to you. You'll get your reading right away, for free.</p>
+    </div>
+    <div>
+      <label class="small" for="q">What would you like to know? (You don't have to write it down)</label>
+      <textarea id="q" class="ask" rows="2" maxlength="120" placeholder="e.g. Will they reach out to me this month?"></textarea>
+    </div>
+  </div>
+  <div class="chips" id="topics" role="group" aria-label="Choose a topic"></div>
+  <div class="subs" id="subs" role="group" aria-label="Choose a subtopic"></div>
+  <div class="mode" role="group" aria-label="Number of cards">
+    <button type="button" data-n="1" aria-pressed="true">One card</button>
+    <button type="button" data-n="3" aria-pressed="false">Three-card flow</button>
+  </div>
+
+  <div class="table">
+    <div class="table-head">
+      <div class="count" id="count"></div>
+      <div class="deck-nav">
+        <button type="button" id="prev" aria-label="Scroll cards left">‹</button>
+        <button type="button" id="next" aria-label="Scroll cards right">›</button>
+        <button type="button" class="btn-ghost" id="auto">Pick for me</button>
+      </div>
+    </div>
+    <div class="deck scroll" id="deck"></div>
+    <div class="spread" id="spread"></div>
+  </div>
+  <div id="result"></div>
+</div></section>
+
+<!-- [광고 자리 1] 애드센스 광고 단위 코드(<ins class="adsbygoogle"...>)를 아래 div 안에 붙여 넣어요 -->
+<div class="wrap"><div class="ad" id="ad1">Ad space 1 · horizontal banner</div></div>
+
+<section class="prem" id="premium"><div class="wrap">
+  <div>
+    <h2>Go deeper with ten cards:<br>the Deep Reading</h2>
+    <p>Some worries need more than one or two cards. With the Celtic Cross spread, we read it all at once: where you are now, what's blocking you, the hidden cause, all the way to the outcome.</p>
+    <div class="price" id="price"></div>
+    <div class="paybox" id="paybox"></div>
+    <div class="crypto" id="crypto" hidden></div>
+    <p class="note" id="paynote"></p>
+  </div>
+  <ol class="steps">
+    <li><b>1</b><span>Write your question, choose a topic and pick ten cards yourself</span></li>
+    <li><b>2</b><span>Each of the ten cards is read one by one, with its own meaning for its position</span></li>
+    <li><b>3</b><span>Get a summary of the whole flow plus advice you can act on now</span></li>
+    <li><b>4</b><span>Copy your result and come back to it any time</span></li>
+  </ol>
+</div></section>
+
+<section class="dict" id="dict"><div class="wrap">
+  <h2>The 22 Major Arcana</h2>
+  <p style="color:var(--soft)">Tap a card to see what it means.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- [광고 자리 2] 두 번째 광고 단위 코드를 아래 div 안에 붙여 넣어요 -->
+<div class="wrap"><div class="ad" id="ad2">Ad space 2 · square banner</div></div>
+</main>
+
+<dialog id="dlg"><div class="d" id="dlgBody"></div><button type="button" class="close" id="dlgClose">Close</button></dialog>
+
+<footer><div class="wrap">
+  <p>Hanjang Tarot is for fun and self-reflection. For important decisions about your health, legal matters or money, please talk to a professional.</p>
+  <details><summary>Terms of use · Refund policy</summary>
+    <p>The Deep Reading is digital content that opens on screen right after payment. Once you've started viewing it, we can't offer a refund. If you paid and the page didn't open, let us know at the contact below.</p>
+    <p>Contact: <span id="contact">Contact details coming soon</span></p>
+  </details>
+  <p style="margin-top:14px">© <span id="yr"></span> Hanjang Tarot</p>
+</div></footer>
+
+<script src="../config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/readings.js"></script>
+<script src="assets/readings2.js"></script>
+<script src="assets/topics.js"></script>
+<script src="assets/app.js?v=2"></script>
+<script>
+{
+  const T = window.TAROT, U = window.TarotUI, C = window.TAROT_CONFIG || {};
+  const $ = s => document.querySelector(s);
+
+  let topic = T.topicAlias((location.hash.match(/t=(\w+)/) || [])[1] || 'today'), n = 1, picks = [], drawer;
+  const POS = { 1: ["Today's Card"], 3: ['The Past', 'Now', 'What\'s Ahead'] };
+  /* 세부 주제마다 세 장 자리 이름이 달라요 */
+  const posFor = () => n === 1 ? [topic === 'today' ? "Today's Card" : 'Your Answer Card'] : T.topics[topic].pos;
+  const setTopic = t => { topic = t; $('#q').placeholder = T.topics[t].ph; reset(); };
+  U.topicPicker($('#topics'), $('#subs'), topic, setTopic);
+  $('#q').placeholder = T.topics[topic].ph;
+  document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; n = +b.dataset.n; document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); };
+
+  function count() { $('#count').innerHTML = picks.length < n ? `Pick the cards that call to you <b>${picks.length}</b> / ${n}` : 'All cards chosen'; }
+  function reset() {
+    picks = [];
+    $('#result').innerHTML = '';
+    $('#spread').style.setProperty('--n', n);
+    $('#spread').innerHTML = posFor().map(p => `<div class="slot"><div class="pos">${p}</div><div class="empty">+</div></div>`).join('');
+    drawer = U.deck($('#deck'), n, onPick, onDone);
+    $('#deck').scrollLeft = ($('#deck').scrollWidth - $('#deck').clientWidth) / 2;
+    count();
+  }
+  function onPick(p, i) {
+    picks.push(p);
+    const s = $('#spread').children[i];
+    s.outerHTML = U.slot(p, posFor()[i]);
+    U.openLast($('#spread'));
+    count();
+  }
+  function onDone(ps) {
+const q = $('#q').value.trim();
+const tk = T.topics[topic];
+const dir = (p, k) => p.rev ? p.card[k + 'R'] : p.card[k];
+const items = ps.map((p, i) => {
+const tl = U.topicLine(p, topic);
+const extra = topic === 'today' ? `<p><b>Love</b> ${U.esc(dir(p, 'love'))}<br><b>Money</b> ${U.esc(dir(p, 'money'))}<br><b>Work</b> ${U.esc(dir(p, 'work'))}<br><b>People</b> ${U.esc(dir(p, 'people'))}</p>` : `<p><b>${tk.kr}</b> ${U.esc(tl)}</p>`;
+return `<div class="item"><div class="kw">${posFor()[i]} · ${U.esc(p.card.kw)}</div><h3>${U.esc(p.card.kr)}${p.rev ? ' (Reversed)' : ''}</h3><p>${U.esc(U.main(p))}</p>${extra}</div>`;
+}).join('');
+const story = n > 1 ? (tk.st ? U.fill(tk.st, ps) : U.story3(ps)) : '';
+const sum = U.summary(ps);
+const adv = U.advice(ps[ps.length - 1]);
+/* 잠긴 미리보기: 무료로 뽑은 '지금' 카드를 심층 리딩 첫 자리에 그대로 옮겨요 */
+const key = ps[n > 1 ? 1 : 0];
+try { localStorage.setItem('hanjang_carry', JSON.stringify({ q, topic, id: key.card.id, rev: key.rev, t: Date.now() })); } catch (e) {}
+const pay = C.gumroadLink || C.lemonCheckout || C.paypalLink;
+const LOCK = [['What Blocks You', 'This position reveals the force that\'s holding you back right now. The answer is closer than you think.'], ['What You Want', 'It shows the direction you truly want. It may be different from what you say out loud.'], ['The Root', 'It points to the old cause of where this situation began.'], ['What\'s Passing', 'It tells you what\'s losing its strength and what you can let go of now.'], ['What\'s Coming', 'It tells you what\'s about to arrive soon and what to do when it does.'], ['Your Attitude', 'It shows how the way you approach this is shaping it.'], ['Your Surroundings', 'It shows what the other person, or the people around you, are adding to this.'], ['Hopes and Fears', 'It names the thing you\'re hoping for and afraid of at the same time.'], ['Outcome', 'It tells you where the current flow will take you, and how much room there is to change it.']];
+const lockBox = `<div class="locked">
+<h3>If you read this question with ten cards</h3>
+<p class="lead-s">The <b>${U.esc(key.card.kr)}${key.rev ? ' (Reversed)' : ''}</b> you drew for free goes straight into the Deep Reading's first position, 'You Now'. You pick the other nine yourself.</p>
+<ol class="lockgrid">
+<li class="open"><div class="lk">1. You Now · ${U.esc(key.card.kr)}</div><p>You're in the middle of ${U.esc(U.ess(key))}. ${U.esc(U.main(key))}</p></li>
+${LOCK.map((l, i) => `<li><div class="lk">${i + 2}. ${l[0]}<span class="lockic" aria-hidden="true"></span></div><p class="blur" aria-hidden="true">${l[1]}</p><span class="sr">Unlocks after payment</span></li>`).join('')}
+</ol>
+<p class="lead-s" style="margin-top:14px">You also get a story that weaves all ten cards into one paragraph, a reading of the outcome card and advice you can act on now.</p>
+${pay ? `<a class="btn btn-main" href="${U.esc(pay)}" target="_blank" rel="noopener">Unlock the other nine cards · ${U.esc(C.price || '')}</a>` : `<a class="btn btn-main" href="#premium">See the Deep Reading</a>`}
+</div>`;
+$('#result').innerHTML = `<div class="result" aria-live="polite">
+<h2>${q ? '“' + U.esc(q) + '”' : tk.kr + ' Reading'}</h2>
+${items}
+<div class="sum">${story ? `<p>${U.esc(story)}</p>` : ''}${sum ? `<p>${U.esc(sum)}</p>` : ''}<p style="margin:0"><b>${U.esc(adv)}</b></p></div>
+${lockBox}
+<div class="actions"><button type="button" class="btn-main" id="again">Draw again</button><button type="button" class="btn-ghost" id="cp">Copy result</button><a class="btn btn-ghost" href="index.html">Take this card to Night Chat</a></div>
+</div>`;
+try { localStorage.setItem('hanjang_share', JSON.stringify({ topic: tk.kr, tk: topic, id: key.card.id, rev: key.rev, t: Date.now() })); } catch (e) {}
+$('#again').onclick = () => { reset(); $('#draw').scrollIntoView(); };
+$('#cp').onclick = () => U.copy(`[Hanjang Tarot] ${q || tk.kr}\n` + ps.map((p, i) => `${posFor()[i]}: ${p.card.kr}${p.rev ? ' (Reversed)' : ''} - ${U.main(p)}`).join('\n') + (story ? '\n' + story : '') + '\n' + adv);
+$('#result').scrollIntoView({ block: 'start' });
+}
+$('#auto').onclick = () => drawer.auto();
+  $('#prev').onclick = () => $('#deck').scrollBy({ left: -240 });
+  $('#next').onclick = () => $('#deck').scrollBy({ left: 240 });
+  $('#deck').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('#deck').scrollBy({ left: -120 }); if (e.key === 'ArrowRight') $('#deck').scrollBy({ left: 120 }); });
+
+  /* 결제 버튼: Lemon Squeezy > PayPal > 준비 중 */
+  $('#price').textContent = C.price || '';
+  const pay = C.gumroadLink || C.lemonCheckout || C.paypalLink;
+  const box = $('#paybox');
+  if (pay) box.innerHTML = `<a class="btn btn-main" href="${U.esc(pay)}" target="_blank" rel="noopener">${C.paypalLink && !C.gumroadLink && !C.lemonCheckout ? 'Pay with PayPal' : 'Pay and read now'}</a>`;
+  else { box.innerHTML = `<span class="btn btn-main" aria-disabled="true">Payment coming soon</span>`; $('#paynote').textContent = 'The payment link will open soon.'; }
+  if (C.cryptoAddress) { const c = $('#crypto'); c.hidden = false; c.innerHTML = `<b>Pay with crypto · ${U.esc(C.cryptoLabel || '')}</b><br><span id="addr">${U.esc(C.cryptoAddress)}</span><br><button type="button" class="btn-ghost" id="cpAddr" style="margin-top:8px">Copy address</button>`; $('#cpAddr').onclick = () => U.copy(C.cryptoAddress); }
+  if (C.demo) box.insertAdjacentHTML('beforeend', `<a class="btn btn-ghost" href="${U.esc(C.premiumPage || 'premium.html')}">Preview: the after-payment page</a>`);
+
+  /* 카드 사전 */
+  $('#grid').innerHTML = T.majors.map((c, i) => `<button type="button" data-i="${i}">${U.face(c)}<span>${c.kr}</span></button>`).join('');
+  $('#grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = T.majors[+b.dataset.i];
+    $('#dlgBody').innerHTML = `<div>${U.face(c)}</div><div><div class="kw">${U.esc(c.en)} · ${U.esc(c.kw)}</div><h3>${U.esc(c.kr)}</h3><p><b>Upright</b> ${U.esc(c.up)}</p><p><b>Reversed</b> ${U.esc(c.rev)}</p><p style="margin:0"><b>Love</b> ${U.esc(c.love)}<br><b>Money</b> ${U.esc(c.money)}<br><b>Work</b> ${U.esc(c.work)}</p></div>`;
+    $('#dlg').showModal(); };
+  $('#dlgClose').onclick = () => $('#dlg').close();
+  $('#dlg').onclick = e => { if (e.target === $('#dlg')) $('#dlg').close(); };
+  $('#yr').textContent = new Date().getFullYear();
+  reset();
+}
+</script>
+</body>
+</html>

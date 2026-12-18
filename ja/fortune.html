@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="https://hanjangtarot.dpdns.org/fortune.html">
+<link rel="alternate" hreflang="en" href="https://hanjangtarot.dpdns.org/en/fortune.html">
+<link rel="alternate" hreflang="ja" href="https://hanjangtarot.dpdns.org/ja/fortune.html">
+<link rel="alternate" hreflang="x-default" href="https://hanjangtarot.dpdns.org/fortune.html">
+<script src="/assets/lang.js?v=1"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の運勢 · 星座占い · 干支占い | ハンジャン・タロット</title>
+<meta name="description" content="誕生日で見る今日の運勢、12星座占い、干支占いが無料で楽しめます。総合運、恋愛運、金運、仕事・勉強運、ラッキーカラーまで。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f6c6c8'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%232a0f1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/theme.css?v=2">
+<style>body{font-family:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif}h1,h2,h3,.brand,.clock,.price{font-family:"Shippori Mincho","Gowun Batang",serif}</style>
+<!-- [광고 코드 1] 애드센스 스크립트 한 줄을 여기 붙여 넣어요 -->
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#f6c6c8"/><circle cx="21" cy="12" r="10" fill="#2a0f1a"/></svg>ハンジャン・タロット</a>
+  <nav><a href="index.html">夜チャット</a><a href="tarot.html#draw">無料タロット</a><a href="#today">今日の運勢</a><a href="#star">星座占い</a><a href="#tti">干支占い</a><a href="tarot.html#premium">じっくりリーディング</a></nav>
+</div></header>
+
+<main><section class="hero"><div class="wrap">
+  <h1 id="h1">今日の運勢</h1>
+  <p class="lead" id="lead">一日に一度変わります。今日のうちは、何度見なおしても同じ内容が出ます。</p>
+  <div class="tabs" role="tablist">
+    <a href="#today" data-p="today">今日の運勢</a><a href="#star" data-p="star">星座占い</a><a href="#tti" data-p="tti">干支占い</a>
+  </div>
+
+  <div class="fpanel" id="p-today">
+    <div class="frow">
+      <label>生年月日(入れるとあなただけの運勢が出ます)<input type="date" id="birth" min="1930-01-01" max="2026-12-31"></label>
+      <button type="button" class="btn-main" id="goToday">今日の運勢を見る</button>
+    </div>
+    <div id="outToday"></div>
+  </div>
+
+  <div class="fpanel" id="p-star">
+    <div class="signs" id="signs" role="group" aria-label="星座を選ぶ"></div>
+    <div id="outStar"></div>
+  </div>
+
+  <div class="fpanel" id="p-tti">
+    <div class="frow">
+      <label>生まれた年<select id="year"></select></label>
+    </div>
+    <div id="outTti"></div>
+  </div>
+</div></section>
+
+<!-- [광고 자리 1] 애드센스 광고 단위 코드를 아래 div 안에 붙여 넣어요 -->
+<div class="wrap"><div class="ad" id="ad1">広告枠 1 · 横長バナー</div></div>
+
+<section class="prem"><div class="wrap">
+  <div>
+    <h2>今日、気になることがあるなら</h2>
+    <p>運勢は一日の大きな流れです。いま悩んでいるそのことは、カードに直接たずねるほうが、よりはっきり見えてきます。</p>
+    <a class="btn btn-main" href="tarot.html#draw">カードを一枚引きに行く</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>ハンジャン・タロットの占いは、楽しみと自分を見つめるためのコンテンツです。大切な決断は、専門家にご相談ください。</p>
+  <p style="margin-top:14px">© <span id="yr"></span> ハンジャン・タロット</p>
+</div></footer>
+
+<script src="../config.js"></script>
+<script src="assets/fortune.js"></script>
+<script>
+{
+  const F = window.Fortune, $ = s => document.querySelector(s), C = window.TAROT_CONFIG || {};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const st = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const d = new Date(), dateKr = `${d.getMonth() + 1}月${d.getDate()}日`;
+  const TITLES = { today: ['今日の運勢', '一日に一度変わります。今日のうちは、何度見なおしても同じ内容が出ます。'], star: ['星座占い', '自分の星座を押すと、今日のメッセージが出ます。'], tti: ['干支占い', '生まれた年を選ぶと、干支と今日の運勢が出ます。'] };
+
+  function card(title, sub, r) {
+    return `<div class="fcard"><div class="head"><h2 style="margin:0">${esc(title)}</h2><span class="date">${dateKr}</span></div>
+${sub ? `<p style="color:var(--soft)">${esc(sub)}</p>` : ''}
+<div class="fline"><b>総合運<span class="stars">${st(r.s.total)}</span></b><span>${esc(r.total)}</span></div>
+<div class="fline"><b>恋愛運<span class="stars">${st(r.s.love)}</span></b><span>${esc(r.love)}</span></div>
+<div class="fline"><b>金運<span class="stars">${st(r.s.money)}</span></b><span>${esc(r.money)}</span></div>
+<div class="fline"><b>仕事 · 勉強<span class="stars">${st(r.s.work)}</span></b><span>${esc(r.work)}</span></div>
+<div class="fline"><b>ひとこと</b><span>${esc(r.advice)}</span></div>
+<div class="lucky"><span>ラッキーカラー · ${esc(r.color)}</span><span>ラッキーアイテム · ${esc(r.item)}</span><span>ラッキーナンバー · ${r.num}</span></div></div>`;
+  }
+
+  /* 오늘의 운세 */
+  function showToday() {
+    const b = $('#birth').value;
+    try { if (b) localStorage.setItem('hanjang_birth', b); } catch (e) {}
+    if (!b) { $('#outToday').innerHTML = card('みんなの今日', '生年月日を入れないと、全員に同じ運勢が出ます。', F.read('all')); return; }
+    const [y, m, dd] = b.split('-').map(Number);
+    const si = F.signOf(m, dd), ti = F.ttiOf(y);
+    $('#outToday').innerHTML = card('あなたの今日', `${F.SIGNS[si][1]} · ${F.TTI[ti][0]}年`, F.read('b' + b)) +
+      `<p style="margin-top:14px"><a href="#star" data-sign="${si}">${esc(F.SIGNS[si][1])}の運勢も見る</a> · <a href="#tti" data-year="${y}">${esc(F.TTI[ti][0])}年の運勢も見る</a></p>`;
+  }
+  try { $('#birth').value = localStorage.getItem('hanjang_birth') || ''; } catch (e) {}
+  $('#goToday').onclick = showToday;
+  $('#outToday').onclick = e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.sign) setSign(+a.dataset.sign); if (a.dataset.year) { $('#year').value = a.dataset.year; showTti(); } };
+
+  /* 별자리 */
+  let sign = -1;
+  $('#signs').innerHTML = F.SIGNS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(s[1])}<small>${s[2]}</small></button>`).join('');
+  function setSign(i) {
+    sign = i;
+    document.querySelectorAll('#signs button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    const s = F.SIGNS[i];
+    $('#outStar').innerHTML = card(s[1], s[3], F.read('s' + s[0]));
+  }
+  $('#signs').onclick = e => { const b = e.target.closest('button'); if (b) setSign(+b.dataset.i); };
+
+  /* 띠별 */
+  const nowY = d.getFullYear();
+  $('#year').innerHTML = Array.from({ length: nowY - 1939 }, (_, k) => nowY - k).map(y => `<option value="${y}">${y}年生まれ · ${F.TTI[F.ttiOf(y)][0]}年</option>`).join('');
+  $('#year').value = 2000;
+  function showTti() {
+    const y = +$('#year').value || 2000, t = F.TTI[F.ttiOf(y)];
+    $('#outTti').innerHTML = card(`${t[0]}年`, t[1] + '1月〜2月のはじめに生まれた方は、旧暦で見るとひとつ前の干支になることがあります。', F.read('t' + t[0]));
+  }
+  $('#year').onchange = showTti;
+
+  /* 탭 */
+  function tab() {
+    const k = (location.hash || '#today').slice(1);
+    const key = TITLES[k] ? k : 'today';
+    document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.p === key ? 'page' : 'false'));
+    document.querySelectorAll('.fpanel').forEach(p => p.classList.toggle('on', p.id === 'p-' + key));
+    $('#h1').textContent = TITLES[key][0]; $('#lead').textContent = TITLES[key][1];
+    if (key === 'star' && sign < 0) { const b = $('#birth').value; setSign(b ? F.signOf(+b.split('-')[1], +b.split('-')[2]) : F.signOf(d.getMonth() + 1, d.getDate())); }
+    if (key === 'tti' && !$('#outTti').innerHTML) { const b = $('#birth').value; if (b) $('#year').value = b.split('-')[0]; showTti(); }
+    if (key === 'today' && !$('#outToday').innerHTML) showToday();
+  }
+  addEventListener('hashchange', tab);
+  tab();
+  $('#yr').textContent = nowY;
+}
+</script>
+</body>
+</html>

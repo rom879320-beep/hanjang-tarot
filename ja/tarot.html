@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="https://hanjangtarot.dpdns.org/tarot.html">
+<link rel="alternate" hreflang="en" href="https://hanjangtarot.dpdns.org/en/tarot.html">
+<link rel="alternate" hreflang="ja" href="https://hanjangtarot.dpdns.org/ja/tarot.html">
+<link rel="alternate" hreflang="x-default" href="https://hanjangtarot.dpdns.org/tarot.html">
+<script src="/assets/lang.js?v=1"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料タロット | ハンジャン・タロット</title>
+<meta name="claude:search" content="タロットカードを自分で選んで、恋愛、復縁、金運、仕事運を無料で占えるタロットサイトです。夜空のような深い紫の背景にカードを広げ、1枚か3枚を引くと、カードがめくれてリーディングが表示されます。10枚で読む有料のじっくりリーディング、大アルカナ辞典、広告枠もあります。タロット占い、運勢、今日のカード。">
+<meta name="description" content="心にひっかかっている質問をひとつ。カードを自分で選んで、無料で占えるタロット。恋愛 · 復縁 · 金運 · 仕事運と、10枚のじっくりリーディング。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f6c6c8'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%232a0f1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/theme.css?v=2">
+<style>body{font-family:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif}h1,h2,h3,.brand,.clock,.price{font-family:"Shippori Mincho","Gowun Batang",serif}</style>
+<!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#f6c6c8"/><circle cx="21" cy="12" r="10" fill="#2a0f1a"/></svg>ハンジャン・タロット</a>
+  <nav><a href="index.html">夜チャット</a><a href="#draw">無料タロット</a><a href="fortune.html#today">今日の運勢</a><a href="fortune.html#star">星座占い</a><a href="fortune.html#tti">干支占い</a><a href="#premium">じっくりリーディング</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" id="draw"><div class="wrap">
+  <ul class="menu" aria-label="無料メニュー">
+    <li><a href="#draw"><b>タロット 1枚 · 3枚</b><span>質問に合うカードを自分で選びます</span></a></li>
+    <li><a href="fortune.html#today"><b>今日の運勢</b><span>誕生日を入れるだけで、今日一日が見えてきます</span></a></li>
+    <li><a href="fortune.html#star"><b>星座占い</b><span>12星座の今日</span></a></li>
+    <li><a href="fortune.html#tti"><b>干支占い</b><span>生まれ年で見る今日</span></a></li>
+    <li class="night"><a href="index.html"><b>夜チャット</b><span>引いたカードを持って、匿名でおしゃべり</span></a></li>
+  </ul>
+  <div class="hero-top">
+    <div>
+      <h1>心にひっかかる質問ひとつ、<br>カード一枚から始まります</h1>
+      <p class="lead">質問を思い浮かべて、気になるカードを自分で選んでみてください。無料ですぐにリーディングします。</p>
+    </div>
+    <div>
+      <label class="small" for="q">何が気になりますか？(書かなくても大丈夫です)</label>
+      <textarea id="q" class="ask" rows="2" maxlength="120" placeholder="例:今月、連絡は来るでしょうか？"></textarea>
+    </div>
+  </div>
+  <div class="chips" id="topics" role="group" aria-label="テーマを選ぶ"></div>
+  <div class="subs" id="subs" role="group" aria-label="くわしいテーマを選ぶ"></div>
+  <div class="mode" role="group" aria-label="カードの枚数">
+    <button type="button" data-n="1" aria-pressed="true">1枚で占う</button>
+    <button type="button" data-n="3" aria-pressed="false">3枚で流れを見る</button>
+  </div>
+
+  <div class="table">
+    <div class="table-head">
+      <div class="count" id="count"></div>
+      <div class="deck-nav">
+        <button type="button" id="prev" aria-label="カードを左へ">‹</button>
+        <button type="button" id="next" aria-label="カードを右へ">›</button>
+        <button type="button" class="btn-ghost" id="auto">おまかせで選ぶ</button>
+      </div>
+    </div>
+    <div class="deck scroll" id="deck"></div>
+    <div class="spread" id="spread"></div>
+  </div>
+  <div id="result"></div>
+</div></section>
+
+<!-- [광고 자리 1] 애드센스 광고 단위 코드(<ins class="adsbygoogle"...>)를 아래 div 안에 붙여 넣어요 -->
+<div class="wrap"><div class="ad" id="ad1">広告枠 1 · 横長バナー</div></div>
+
+<section class="prem" id="premium"><div class="wrap">
+  <div>
+    <h2>10枚で深く読み解く<br>じっくりリーディング</h2>
+    <p>1〜2枚では足りないお悩みもありますよね。ケルト十字スプレッドで、いまの状況、行く手をふさぐもの、隠れた原因から結果まで、まとめて読み解きます。</p>
+    <div class="price" id="price"></div>
+    <div class="paybox" id="paybox"></div>
+    <div class="crypto" id="crypto" hidden></div>
+    <p class="note" id="paynote"></p>
+  </div>
+  <ol class="steps">
+    <li><b>1</b><span>質問とテーマを書いて、カードを10枚、自分で選びます</span></li>
+    <li><b>2</b><span>位置ごとに異なる意味で、10枚を一枚ずつ読み解きます</span></li>
+    <li><b>3</b><span>全体の流れのまとめと、いまできるアドバイスもお届けします</span></li>
+    <li><b>4</b><span>結果をコピーしておけば、いつでも見返せます</span></li>
+  </ol>
+</div></section>
+
+<section class="dict" id="dict"><div class="wrap">
+  <h2>大アルカナ22枚</h2>
+  <p style="color:var(--soft)">カードを押すと、意味を見ることができます。</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- [광고 자리 2] 두 번째 광고 단위 코드를 아래 div 안에 붙여 넣어요 -->
+<div class="wrap"><div class="ad" id="ad2">広告枠 2 · 四角形バナー</div></div>
+</main>
+
+<dialog id="dlg"><div class="d" id="dlgBody"></div><button type="button" class="close" id="dlgClose">閉じる</button></dialog>
+
+<footer><div class="wrap">
+  <p>ハンジャン・タロットは、楽しみと自分を見つめるためのコンテンツです。健康、法律、お金に関わる大切な決断は、専門家にご相談ください。</p>
+  <details><summary>ご利用案内 · 返金について</summary>
+    <p>じっくりリーディングは、お支払いの直後に画面ですぐひらくデジタルコンテンツです。閲覧が始まったあとの返金はお受けできません。お支払いしたのに画面がひらかない場合は、下記の連絡先までお知らせください。</p>
+    <p>お問い合わせ:<span id="contact">連絡先は準備中です</span></p>
+  </details>
+  <p style="margin-top:14px">© <span id="yr"></span> ハンジャン・タロット</p>
+</div></footer>
+
+<script src="../config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/readings.js"></script>
+<script src="assets/readings2.js"></script>
+<script src="assets/topics.js"></script>
+<script src="assets/app.js?v=2"></script>
+<script>
+{
+  const T = window.TAROT, U = window.TarotUI, C = window.TAROT_CONFIG || {};
+  const $ = s => document.querySelector(s);
+
+  let topic = T.topicAlias((location.hash.match(/t=(\w+)/) || [])[1] || 'today'), n = 1, picks = [], drawer;
+  const POS = { 1: ['今日のカード'], 3: ['これまでの流れ', 'いま', 'これからの流れ'] };
+  /* 세부 주제마다 세 장 자리 이름이 달라요 */
+  const posFor = () => n === 1 ? [topic === 'today' ? '今日のカード' : '答えになるカード'] : T.topics[topic].pos;
+  const setTopic = t => { topic = t; $('#q').placeholder = T.topics[t].ph; reset(); };
+  U.topicPicker($('#topics'), $('#subs'), topic, setTopic);
+  $('#q').placeholder = T.topics[topic].ph;
+  document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; n = +b.dataset.n; document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); };
+
+  function count() { $('#count').innerHTML = picks.length < n ? `気になるカードを選んでください <b>${picks.length}</b> / ${n}` : 'カードを選び終えました'; }
+  function reset() {
+    picks = [];
+    $('#result').innerHTML = '';
+    $('#spread').style.setProperty('--n', n);
+    $('#spread').innerHTML = posFor().map(p => `<div class="slot"><div class="pos">${p}</div><div class="empty">+</div></div>`).join('');
+    drawer = U.deck($('#deck'), n, onPick, onDone);
+    $('#deck').scrollLeft = ($('#deck').scrollWidth - $('#deck').clientWidth) / 2;
+    count();
+  }
+  function onPick(p, i) {
+    picks.push(p);
+    const s = $('#spread').children[i];
+    s.outerHTML = U.slot(p, posFor()[i]);
+    U.openLast($('#spread'));
+    count();
+  }
+  function onDone(ps) {
+const q = $('#q').value.trim();
+const tk = T.topics[topic];
+const dir = (p, k) => p.rev ? p.card[k + 'R'] : p.card[k];
+const items = ps.map((p, i) => {
+const tl = U.topicLine(p, topic);
+const extra = topic === 'today' ? `<p><b>恋愛</b> ${U.esc(dir(p, 'love'))}<br><b>金運</b> ${U.esc(dir(p, 'money'))}<br><b>仕事</b> ${U.esc(dir(p, 'work'))}<br><b>人間関係</b> ${U.esc(dir(p, 'people'))}</p>` : `<p><b>${tk.kr}</b> ${U.esc(tl)}</p>`;
+return `<div class="item"><div class="kw">${posFor()[i]} · ${U.esc(p.card.kw)}</div><h3>${U.esc(p.card.kr)}${p.rev ? '(逆位置)' : ''}</h3><p>${U.esc(U.main(p))}</p>${extra}</div>`;
+}).join('');
+const story = n > 1 ? (tk.st ? U.fill(tk.st, ps) : U.story3(ps)) : '';
+const sum = U.summary(ps);
+const adv = U.advice(ps[ps.length - 1]);
+/* 잠긴 미리보기: 무료로 뽑은 '지금' 카드를 심층 리딩 첫 자리에 그대로 옮겨요 */
+const key = ps[n > 1 ? 1 : 0];
+try { localStorage.setItem('hanjang_carry', JSON.stringify({ q, topic, id: key.card.id, rev: key.rev, t: Date.now() })); } catch (e) {}
+const pay = C.gumroadLink || C.lemonCheckout || C.paypalLink;
+const LOCK = [['行く手をふさぐもの', 'いまのあなたを引き止めている力が何なのか、この位置で明らかになります。答えは思ったより近くにあります。'], ['願っていること', 'あなたが本当に望んでいる方向を示します。口にしていることとは違うかもしれません。'], ['根っこ', 'この状況がどこから始まったのか、昔からの原因を指し示します。'], ['過ぎ去っていくもの', '力を失いつつあることと、もう手放してもいいものを教えてくれます。'], ['まもなく訪れるもの', '近いうちにやってくる流れと、そのときにすべきことを教えてくれます。'], ['あなたの姿勢', 'このことに向き合うあなたの心構えが、どんな影響を与えているかを示します。'], ['まわり', '相手やまわりの人が、このことにどんな力を添えているかを示します。'], ['希望と不安', '期待しながらも怖れているものの正体を指し示します。'], ['結果', 'いまの流れのまま進んだときにたどり着く場所と、変えられる余地を教えてくれます。']];
+const lockBox = `<div class="locked">
+<h3>この質問を10枚で占うと</h3>
+<p class="lead-s">無料で引いた<b>${U.esc(key.card.kr)}${key.rev ? '(逆位置)' : ''}</b>のカードが、じっくりリーディングの最初の位置「いまのあなた」にそのまま置かれます。残りの9枚は自分で選びます。</p>
+<ol class="lockgrid">
+<li class="open"><div class="lk">1. いまのあなた · ${U.esc(key.card.kr)}</div><p>「${U.esc(U.ess(key))}」のただ中にいます。${U.esc(U.main(key))}</p></li>
+${LOCK.map((l, i) => `<li><div class="lk">${i + 2}. ${l[0]}<span class="lockic" aria-hidden="true"></span></div><p class="blur" aria-hidden="true">${l[1]}</p><span class="sr">お支払いするとひらきます</span></li>`).join('')}
+</ol>
+<p class="lead-s" style="margin-top:14px">10枚をひとつの物語にまとめた読み解き、結果のカードの解釈、いまできるアドバイスまで、まとめてお届けします。</p>
+${pay ? `<a class="btn btn-main" href="${U.esc(pay)}" target="_blank" rel="noopener">残りの9枚をひらく · ${U.esc(C.price || '')}</a>` : `<a class="btn btn-main" href="#premium">じっくりリーディングを見る</a>`}
+</div>`;
+$('#result').innerHTML = `<div class="result" aria-live="polite">
+<h2>${q ? '“' + U.esc(q) + '”' : tk.kr + 'のリーディング'}</h2>
+${items}
+<div class="sum">${story ? `<p>${U.esc(story)}</p>` : ''}${sum ? `<p>${U.esc(sum)}</p>` : ''}<p style="margin:0"><b>${U.esc(adv)}</b></p></div>
+${lockBox}
+<div class="actions"><button type="button" class="btn-main" id="again">もう一度引く</button><button type="button" class="btn-ghost" id="cp">結果をコピー</button><a class="btn btn-ghost" href="index.html">このカードを持って夜チャットへ</a></div>
+</div>`;
+try { localStorage.setItem('hanjang_share', JSON.stringify({ topic: tk.kr, tk: topic, id: key.card.id, rev: key.rev, t: Date.now() })); } catch (e) {}
+$('#again').onclick = () => { reset(); $('#draw').scrollIntoView(); };
+$('#cp').onclick = () => U.copy(`[ハンジャン・タロット] ${q || tk.kr}\n` + ps.map((p, i) => `${posFor()[i]}: ${p.card.kr}${p.rev ? '(逆)' : ''} - ${U.main(p)}`).join('\n') + (story ? '\n' + story : '') + '\n' + adv);
+$('#result').scrollIntoView({ block: 'start' });
+}
+$('#auto').onclick = () => drawer.auto();
+  $('#prev').onclick = () => $('#deck').scrollBy({ left: -240 });
+  $('#next').onclick = () => $('#deck').scrollBy({ left: 240 });
+  $('#deck').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('#deck').scrollBy({ left: -120 }); if (e.key === 'ArrowRight') $('#deck').scrollBy({ left: 120 }); });
+
+  /* 결제 버튼: Lemon Squeezy > PayPal > 준비 중 */
+  $('#price').textContent = C.price || '';
+  const pay = C.gumroadLink || C.lemonCheckout || C.paypalLink;
+  const box = $('#paybox');
+  if (pay) box.innerHTML = `<a class="btn btn-main" href="${U.esc(pay)}" target="_blank" rel="noopener">${C.paypalLink && !C.gumroadLink && !C.lemonCheckout ? 'PayPalで支払う' : 'お支払いしてすぐに見る'}</a>`;
+  else { box.innerHTML = `<span class="btn btn-main" aria-disabled="true">お支払い準備中</span>`; $('#paynote').textContent = 'お支払いリンクはまもなく公開します。'; }
+  if (C.cryptoAddress) { const c = $('#crypto'); c.hidden = false; c.innerHTML = `<b>暗号資産で支払う · ${U.esc(C.cryptoLabel || '')}</b><br><span id="addr">${U.esc(C.cryptoAddress)}</span><br><button type="button" class="btn-ghost" id="cpAddr" style="margin-top:8px">アドレスをコピー</button>`; $('#cpAddr').onclick = () => U.copy(C.cryptoAddress); }
+  if (C.demo) box.insertAdjacentHTML('beforeend', `<a class="btn btn-ghost" href="${U.esc(C.premiumPage || 'premium.html')}">プレビュー:お支払い後の画面</a>`);
+
+  /* 카드 사전 */
+  $('#grid').innerHTML = T.majors.map((c, i) => `<button type="button" data-i="${i}">${U.face(c)}<span>${c.kr}</span></button>`).join('');
+  $('#grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = T.majors[+b.dataset.i];
+    $('#dlgBody').innerHTML = `<div>${U.face(c)}</div><div><div class="kw">${U.esc(c.en)} · ${U.esc(c.kw)}</div><h3>${U.esc(c.kr)}</h3><p><b>正位置</b> ${U.esc(c.up)}</p><p><b>逆位置</b> ${U.esc(c.rev)}</p><p style="margin:0"><b>恋愛</b> ${U.esc(c.love)}<br><b>金運</b> ${U.esc(c.money)}<br><b>仕事</b> ${U.esc(c.work)}</p></div>`;
+    $('#dlg').showModal(); };
+  $('#dlgClose').onclick = () => $('#dlg').close();
+  $('#dlg').onclick = e => { if (e.target === $('#dlg')) $('#dlg').close(); };
+  $('#yr').textContent = new Date().getFullYear();
+  reset();
+}
+</script>
+</body>
+</html>

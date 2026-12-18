@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="https://hanjangtarot.dpdns.org/">
+<link rel="alternate" hreflang="en" href="https://hanjangtarot.dpdns.org/en/">
+<link rel="alternate" hreflang="ja" href="https://hanjangtarot.dpdns.org/ja/">
+<link rel="alternate" hreflang="x-default" href="https://hanjangtarot.dpdns.org/">
+<script src="/assets/lang.js?v=1"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Hanjang Tarot | An anonymous late-night chat room that opens at 10 p.m.</title>
+<meta name="description" content="From 10 p.m. to 7 a.m., gather without names and chat about the tarot card you drew today. Anonymous chat plus Free Tarot, Today's Fortune, Horoscope and Chinese Zodiac readings.">
+<meta property="og:title" content="Hanjang Tarot · Night Chat">
+<meta property="og:description" content="Talk through what's on your mind, no names needed, from 10 p.m. to 7 a.m.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f6c6c8'/%3E%3Ccircle cx='21' cy='12' r='10' fill='%232a0f1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/chat.css?v=3">
+<link rel="stylesheet" href="../assets/theme.css?v=2">
+<!-- [광고 코드 1] 구글 애드센스를 쓰면, 애드센스가 주는 <script ...adsbygoogle.js...> 한 줄을 여기 붙여 넣어요 -->
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#f6c6c8"/><circle cx="21" cy="12" r="10" fill="#2a0f1a"/></svg>Hanjang Tarot</a>
+  <nav><a href="index.html" aria-current="page">Night Chat</a><a href="tarot.html#draw">Free Tarot</a><a href="fortune.html#today">Today's Fortune</a><a href="fortune.html#star">Horoscope</a><a href="fortune.html#tti">Chinese Zodiac</a><a href="tarot.html#premium">Deep Reading</a></nav>
+</div></header>
+
+<main class="chatapp" id="top">
+  <!-- 입구 -->
+  <section class="scr gate on" id="s-gate">
+    <span class="badge" id="demoBadge" hidden>Preview · showing example chats</span>
+    <div class="frame"><div class="frame-in">
+      <div class="win" aria-hidden="true"><svg viewBox="0 0 200 120">
+        <circle cx="100" cy="60" r="46" fill="none" stroke="#f6c6c8" stroke-width="1.2"/>
+        <circle cx="100" cy="60" r="34" fill="none" stroke="#f6c6c8" stroke-width=".8" stroke-dasharray="2 4"/>
+        <path d="M112 34a28 28 0 1 0 0 52a22 22 0 1 1 0-52z" fill="#f6c6c8"/>
+        <path d="M20 60h26M154 60h26M100 4v8M100 108v8" stroke="#f6c6c8" stroke-width="1"/>
+        <path d="M150 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f6c6c8"/>
+      </svg></div>
+      <span class="eyebrow">THE MIDNIGHT ROOM</span>
+      <h1>Midnight Heart-to-Heart</h1>
+      <p class="glead lead" id="hours"></p>
+      <div class="clock" id="clock" aria-live="off"></div>
+    </div></div>
+    <div id="entry">
+      <div class="namebox"><span class="nlab">Nickname</span><output id="nick"></output><button type="button" class="btn-line" id="reroll">Shuffle</button></div>
+      <label class="agree"><input type="checkbox" id="agree"><span>I'm 14 or older and I'll follow the <a href="rules.html">House Rules</a>.</span></label>
+      <button type="button" class="btn-lamp" id="enter" disabled>Enter</button>
+    </div>
+    <a class="tcta" href="tarot.html#draw">
+      <span class="fan" aria-hidden="true"><i></i><i></i><i>✦</i></span>
+      <span class="tx"><small>Free Tarot</small><b>One card for today, before bed</b><span>Show the card you drew in a chat room with the ✦ button</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <p class="soon" id="soon" hidden>We're getting Night Chat ready to open. In the meantime, draw today's card in Free Tarot, and you can bring it along when the doors open.</p>
+    <h2 class="subs-h">Tarot and fortunes are open any time</h2>
+    <ul class="menu" aria-label="Tarot and fortune menu">
+      <li><a href="tarot.html#draw"><b>Free Tarot</b><span>Love · Study · Money · Career · Relationships, one card or three</span></a></li>
+      <li><a href="fortune.html#today"><b>Today's Fortune</b><span>Just enter your birthday to see your day</span></a></li>
+      <li><a href="fortune.html#star"><b>Horoscope</b><span>Today for all twelve signs</span></a></li>
+      <li><a href="fortune.html#tti"><b>Chinese Zodiac</b><span>Your day, by the year you were born</span></a></li>
+      <li class="night"><a href="tarot.html#premium"><b>Deep Reading (10 cards)</b><span>Go deep on one worry with ten cards ($2.99)</span></a></li>
+    </ul>
+    <div class="ad" id="ad1">Ad space 1 · horizontal banner</div>
+    <ul class="rules">
+      <li>No names, no faces. Don't share your real name, contact details or where you live.</li>
+      <li>Links and phone numbers are hidden automatically.</li>
+      <li>If someone says something hurtful, tap ⋯ next to their name to report or hide them.</li>
+      <li>When you leave a room, the chat disappears from your screen.</li>
+    </ul>
+  </section>
+
+  <!-- 대기실 -->
+  <section class="scr lobby" id="s-lobby">
+    <div class="who"><span>You're <b id="me" style="color:var(--ink)"></b></span><span id="carry"></span></div>
+    <div class="big">
+      <button type="button" class="one" id="goMake"><b>Create a group room</b><small>Pick a topic and talk with a bunch of people</small></button>
+    </div>
+    <form class="mkform" id="mkform">
+      <input id="mkTitle" maxlength="30" placeholder="Room name (e.g. 3 a.m. Radio)" required>
+      <select id="mkCap" aria-label="Max people"><option value="10">10 people</option><option value="15">15 people</option><option value="20" selected>20 people</option></select>
+      <button type="submit" class="btn-lamp">Create and enter</button>
+    </form>
+    <a class="tcta" href="tarot.html#draw">
+      <span class="fan" aria-hidden="true"><i></i><i></i><i>✦</i></span>
+      <span class="tx"><small>Free Tarot</small><b>Draw a card to talk about</b><span>After you draw, tap 'Take this card to Night Chat' to come back here</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <h2 style="font-size:21px;margin:8px 0 0;font-family:'Gowun Batang',serif">Rooms with the lights on</h2>
+    <ul class="rooms" id="rooms"></ul>
+  </section>
+
+  <!-- 대화방 -->
+  <section class="scr" id="s-room">
+    <div class="rhead"><div><b id="rtitle"></b> <span id="rcount" style="color:var(--soft);font-size:13px"></span></div><button type="button" class="btn-line" id="leave">Leave</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="send" id="send">
+      <button type="button" class="share" id="share" title="Show the card you brought" aria-label="Show the card you brought">✦</button>
+      <input id="text" maxlength="200" autocomplete="off" placeholder="Type a message" aria-label="Message">
+      <button type="submit" class="btn-lamp">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Night Chat is anonymous chat, just for fun. Please report anything dangerous or illegal. <a href="rules.html">House Rules and Privacy</a></p>
+  <p>Hanjang Tarot is for fun and self-reflection. For important decisions about your health, legal matters or money, please talk to a professional.</p>
+  <details><summary>Terms of use · Refund policy</summary>
+    <p>The Deep Reading is digital content that opens on screen right after payment. Once you've started viewing it, we can't offer a refund. If you paid and the page didn't open, let us know at the contact below.</p>
+    <p>Contact: <span id="contact">Contact details coming soon</span></p>
+  </details>
+  <p style="margin-top:14px">© <span id="yr"></span> Hanjang Tarot</p>
+</div></footer>
+
+<dialog id="rep">
+  <h3 id="repTitle">Report</h3>
+  <p id="repText" style="color:var(--soft);font-size:14px"></p>
+  <div class="reasons">
+    <label><input type="radio" name="why" value="abuse" checked> Abuse or harassment</label>
+    <label><input type="radio" name="why" value="sexual"> Sexual talk</label>
+    <label><input type="radio" name="why" value="spam"> Ads or spam</label>
+    <label><input type="radio" name="why" value="personal-info"> Asking for personal info</label>
+  </div>
+  <div class="acts"><button type="button" class="btn-lamp" id="repGo">Report and hide</button><button type="button" class="btn-line" id="hideOnly">Just hide</button><button type="button" class="btn-line" id="repNo">Cancel</button></div>
+</dialog>
+
+<script src="../config.js?v=4"></script>
+<script src="assets/data.js"></script>
+<script src="assets/readings.js"></script>
+<script src="assets/readings2.js"></script>
+<script src="assets/topics.js"></script>
+<script src="assets/app.js?v=2"></script>
+<script src="assets/chat.js?v=6"></script>
+<script>
+(async () => {
+  const D = window.NightChat, U = window.TarotUI, C = window.TAROT_CONFIG || {}, $ = s => document.querySelector(s);
+  const esc = U.esc;
+  $('#yr').textContent = new Date().getFullYear();
+  if (C.contact) $('#contact').textContent = C.contact;
+  const tarot = 'tarot.html#draw';
+
+  /* 무료 타로에서 뽑은 카드 (하루 동안 기억해요) */
+  const carry = D.carried();
+  const cardName = c => (c.label || c.name) + (c.rev ? ' (Reversed)' : '');
+  if (carry) $('#carry').textContent = `Your card · ${cardName(carry)}`;
+
+  const be = await D.backend();
+  $('#demoBadge').hidden = !(be && be.demo);
+  const [h0, h1] = D.HOURS;
+  const hh = h => h === 0 ? 'midnight' : h < 12 ? `${h} a.m.` : h === 12 ? 'noon' : `${h - 12} p.m.`;
+  $('#hours').textContent = `A room for late-night heart-to-hearts. The lights come on at ${hh(h0)} and go off at ${hh(h1).replace(/\.$/, '')}. Can't sleep? Bring the card you drew today and talk with others, no names needed.`;
+
+  /* 아직 연결 전이면 입구만 보여 줘요 */
+  if (!be) { $('#entry').hidden = true; $('#soon').hidden = false; $('#clock').innerHTML = 'Opening soon<small>COMING SOON</small>'; return; }
+  const preview = be.demo;
+
+  function clock() {
+    if (D.isOpen()) { $('#clock').innerHTML = `The lights are on<small>OPEN NOW</small>`; return true; }
+    const s = Math.floor(D.untilOpen() / 1000), p = n => String(n).padStart(2, '0');
+    $('#clock').innerHTML = `${p(s / 3600 | 0)}:${p(s / 60 % 60 | 0)}:${p(s % 60)}<small>until the lights come on</small>`;
+    return false;
+  }
+  let open = clock(); setInterval(() => { open = clock(); gate(); }, 1000);
+
+  let nick = sessionStorage.getItem('hanjang_nick') || D.nick();
+  const showNick = () => { $('#nick').textContent = nick; };
+  showNick();
+  $('#reroll').onclick = () => { nick = D.nick(); showNick(); };
+  function gate() {
+    $('#enter').disabled = !($('#agree').checked && (open || preview));
+    $('#enter').textContent = open || !preview ? 'Enter' : 'Enter the preview';
+  }
+  $('#agree').onchange = gate; gate();
+
+  const show = id => document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  let me, stopList, stopRoom, room;
+  const hidden = new Set(JSON.parse(localStorage.getItem('hanjang_hidden') || '[]'));
+
+  function lobby() {
+    show('s-lobby');
+    stopList = be.listRooms(list => {
+      $('#rooms').innerHTML = list.map(r => `<li><button type="button" data-id="${esc(r.id)}"><span>${esc(r.title)}<small>${esc(r.desc)}</small></span><em>${r.count >= (r.cap || 20) ? 'Full' : `${r.count}/${r.cap || 20}`}</em></button></li>`).join('');
+      $('#rooms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = list.find(x => x.id === b.dataset.id); if (!r) return; if (r.count >= (r.cap || 20)) { b.querySelector('em').textContent = 'Full. Please pick another room'; return; } enter(r); };
+    });
+  }
+
+  $('#enter').onclick = async () => {
+    $('#enter').disabled = true;
+    try { me = await be.start(nick); } catch (e) { $('#enter').textContent = "Couldn't connect. Please try again in a moment"; $('#enter').disabled = false; return; }
+    sessionStorage.setItem('hanjang_nick', nick);
+    $('#me').textContent = nick;
+    lobby();
+  };
+
+  $('#goMake').onclick = () => $('#mkform').classList.toggle('on');
+  $('#mkform').onsubmit = async e => { e.preventDefault(); const t = D.clean($('#mkTitle').value).slice(0, 30); if (!t) return; const r = await be.createRoom(t, +$('#mkCap').value); enter(r); };
+
+
+  /* 메시지 그리기 */
+  const seen = new Set();
+  function add(m) {
+    if (m.id && seen.has(m.id)) return; if (m.id) seen.add(m.id);
+    if (m.uid && hidden.has(m.uid)) return;
+    const log = $('#log'), el = document.createElement('div');
+    if (m.sys) { el.className = 'sys'; el.innerHTML = m.html || esc(m.text); }
+    else {
+      const mine = me && m.uid === me.uid;
+      el.className = 'm' + (mine ? ' me' : '');
+      let body = `<div class="t">${esc(D.clean(m.text || ''))}</div>`;
+      if (m.card && m.card.name) {
+        const c = m.card;
+        const known = D.byName(String(c.name));
+        body = `<div class="cardmsg"><span class="mini${c.rev ? ' r' : ''}" aria-hidden="true">${known ? U.face(known) : '✦'}</span><div><b>${esc(known ? known.kr : D.clean(String(c.name)).slice(0, 12))}${c.rev ? ' (Reversed)' : ''}</b><br><span style="color:var(--soft);font-size:13px">${esc(D.clean(String(c.topic ? D.topicLabel(c.topic) : "Today's Card")).slice(0, 16))}</span><br><a href="${tarot}">Draw a card too</a></div></div>`;
+      }
+      el.innerHTML = `<div class="n">${esc(m.nick || 'Anonymous')}${mine ? '' : '<button type="button" aria-label="Report or hide">⋯</button>'}</div>${body}`;
+      if (!mine) el.querySelector('button').onclick = () => report(m);
+    }
+    const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 120;
+    log.append(el);
+    if (atEnd || (me && m.uid === me.uid)) el.scrollIntoView({ block: 'end' });
+  }
+
+  function enter(r) {
+    room = r; seen.clear();
+    if (stopList) { stopList(); stopList = null; }
+    $('#log').innerHTML = '';
+    $('#rtitle').textContent = r.title;
+    $('#rcount').textContent = `${r.count || 1} here`;
+    show('s-room');
+    stopRoom = be.join(r, add);
+    $('#text').focus();
+  }
+
+  /* 보내기: 1.5초에 한 번까지 */
+  let last = 0;
+  $('#send').onsubmit = async e => {
+    e.preventDefault();
+    const t = D.clean($('#text').value);
+    if (!t || Date.now() - last < 1500) return;
+    last = Date.now(); $('#text').value = '';
+    await be.send(room, { text: t }, add);
+  };
+  $('#share').onclick = async () => {
+    if (!carry) { add({ sys: true, html: `You haven't brought a card yet. Draw one in <a href="${tarot}">Free Tarot</a>, then tap 'Take this card to Night Chat' to show it here.` }); return; }
+    if (Date.now() - last < 1500) return; last = Date.now();
+    await be.send(room, { text: "Here's the card I drew today", card: { name: carry.name, rev: !!carry.rev, topic: carry.topic || '' } }, add);
+  };
+
+  $('#leave').onclick = () => { if (stopRoom) stopRoom(); be.leave(); lobby(); };
+
+  /* 신고와 가리기 */
+  let target = null;
+  function report(m) { target = m; $('#repTitle').textContent = `Report ${m.nick || 'Anonymous'}`; $('#repText').textContent = `“${D.clean(m.text || '').slice(0, 80)}”`; $('#rep').showModal(); }
+  const hide = () => { hidden.add(target.uid); localStorage.setItem('hanjang_hidden', JSON.stringify([...hidden])); add({ sys: true, text: `Messages from ${target.nick} are now hidden on your screen.` }); };
+  $('#repGo').onclick = async () => { const why = document.querySelector('input[name=why]:checked').value; await be.report(room, target, why); hide(); $('#rep').close(); add({ sys: true, text: "Report received. We'll review it and take action." }); };
+  $('#hideOnly').onclick = () => { hide(); $('#rep').close(); };
+  $('#repNo').onclick = () => $('#rep').close();
+})();
+</script>
+</body>
+</html>

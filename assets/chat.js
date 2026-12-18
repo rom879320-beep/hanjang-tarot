@@ -112,14 +112,16 @@ window.NightChat = (() => {
 
   /* 무료 타로에서 뽑은 카드 (하루 동안 들고 다닐 수 있어요) */
   const DECK = (window.TAROT && window.TAROT.deck) || [];
-  const byName = n => DECK.find(c => c.kr === n) || null;
+  const byName = n => DECK.find(c => c.id === n || c.ko === n || c.kr === n) || null;
+  /* 다른 언어 화면에서 보낸 카드도 알아보도록, 카드는 id(M0, C2…)로, 주제는 키(crush…)로 보내요 */
+  const topicLabel = k => { const T = window.TAROT; return (T && T.topics && T.topics[k] && T.topics[k].kr) || String(k || ''); };
   function carried() {
     try {
       const s = JSON.parse(localStorage.getItem('hanjang_share') || 'null');
       if (!s || Date.now() - (s.t || 0) > 864e5) return null;
       const c = DECK.find(x => x.id === s.id);
       if (!c) return null;
-      return { name: c.kr, rev: !!s.rev, topic: clean(String(s.topic || '')).replace(/[^가-힣0-9 ·]/g, '').slice(0, 12).trim() };
+      return { name: c.id, label: c.kr, rev: !!s.rev, topic: String(s.tk || '').replace(/[^a-z]/g, '').slice(0, 12), topicLabel: topicLabel(s.tk) || String(s.topic || '') };
     } catch (e) { return null; }
   }
 
@@ -128,5 +130,5 @@ window.NightChat = (() => {
   function isOpen(d = new Date()) { const h = d.getHours(); return HOURS[0] > HOURS[1] ? (h >= HOURS[0] || h < HOURS[1]) : (h >= HOURS[0] && h < HOURS[1]); }
   function untilOpen(d = new Date()) { const o = new Date(d); o.setHours(HOURS[0], 0, 0, 0); if (o <= d) o.setDate(o.getDate() + 1); return o - d; }
 
-  return { nick, clean, THEMES, backend, isOpen, untilOpen, HOURS, carried, byName };
+  return { nick, clean, THEMES, backend, isOpen, untilOpen, HOURS, carried, byName, topicLabel };
 })();
