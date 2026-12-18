@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--lamp:#ff5d73;--lamp2:#ff9f7a;--sky:#b7a4ff;--bg2:#211a2e;--panel2:#3a2f55}
 .chatapp{max-width:640px;margin:0 auto;min-height:calc(100dvh - 61px);display:flex;flex-direction:column;padding:0 16px}
 .chatapp h1,.chatapp h2{font-family:"Gowun Batang",serif}
